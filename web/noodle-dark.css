@@ -51,4 +51,10 @@ html:has(body.noodle-dark) {
   /* noodle's monospace for every face (--tc-mono: chrome.css's, noodle-tc.css) */
   --tc-serif: 'Noodle Glyphs', var(--tc-mono);
   --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+
+  /* owner rule, 2026-11-16 (wording removed) / (wording removed) (sand's Baskerville) / (wording removed) / "Link should be blue" */
+  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-em: normal;
+  --tc-label: var(--tc-cream);
+  --tc-link: var(--cyan-hsl);   /* chrome.css's link blue */
 }
