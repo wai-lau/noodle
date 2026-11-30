@@ -183,8 +183,24 @@ function ndxTapOut(e) {
   ndvSaveDraft();
 }
 
+// The top line's grips are drawn over the top of the first week's days, so a
+// TAP there (no drag) landed on the grip and picked nothing: a dead strip on
+// the days under each grip, found 2026-11-29 when the smoke test's tap near a
+// day's top fell on one. A tap that did not move the line goes on to the day
+// underneath, as if the grip were not there; a drag still moves the line.
+function ndxTapThrough(e) {
+  if (!e.target.closest('.nd-crop-h') || NDX.drag || NDX.moved) return;
+  var cell = document.elementsFromPoint(e.clientX, e.clientY).filter(function (el) {
+    return el.classList && el.classList.contains('nd-d');
+  })[0];
+  if (!cell) return;
+  e.stopPropagation();
+  cell.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: e.clientX, clientY: e.clientY }));
+}
+
 (function () {
   if (!ndx$('nd-cal')) return;
+  ndx$('nd-cal').addEventListener('click', ndxTapThrough, true);
   ndx$('nd-cal').addEventListener('click', ndxTapOut);
   window.addEventListener('pointermove', ndxMove);
   window.addEventListener('pointerup', ndxUp);
