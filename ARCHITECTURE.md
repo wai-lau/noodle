@@ -506,7 +506,12 @@ weeks are shaded (`.nd-shade`, `backdrop-filter: grayscale(1) brightness(0.55)`;
 headless WebKit won't composite it into screenshots, verify in Chromium). A fresh
 poll auto-sets a pending crop of this week plus `NDX_SPAN`=2, saved with the
 host's first Commit. A dropped crop line sends nothing itself; Commit sends it
-with the split, then the vote, each strictly newer.
+with the split, then the vote, each strictly newer. **A grip TAP passes through
+to the day under it** (`ndxTapThrough`, capture-phase click on `#nd-cal`): the
+top line's grips sit over the top of the first week's days, and a tap there used
+to land on the grip and pick nothing (2026-11-29: the smoke test's tap 15% down a
+day fell on one, failing only on dates whose first pickable day sat under a grip).
+Only a tap that did not move the line goes through; a drag still moves it.
 
 History (month rendering, dot size): ARCHAEOLOGY.md 21e.
 
