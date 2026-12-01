@@ -453,15 +453,15 @@ body.noodle-tc {
    ink-filled, so the dark pips and ink number read on it as on any other
    day); terminal green on dark, where peach was a near-black slab that sat
    beside the offered wash with no visible difference (owner rule, 2026-11-30 (wording removed)) */
-.noodle-tc .nd-d.mid { --top: var(--tc-picked); }
-.noodle-tc .nd-d.nit { --bot: var(--tc-picked); }
+.noodle-tc .nd-d.mid { --top: hsl(var(--tc-picked)); }
+.noodle-tc .nd-d.nit { --bot: hsl(var(--tc-picked)); }
 
 /* a guest's OFFERED day carries a soft peach wash (solid once picked), so
    the pips read on it too, not on the bare ground */
 .noodle-tc .nd-tri::after { display: block; background: hsl(var(--tc-peach) / 0.45); }
 
 .noodle-tc .nd-d.mid .nd-tri.m::after, .noodle-tc .nd-d.nit .nd-tri.n::after,
-.noodle-tc .nd-d.mid .nd-tri.d::after { background: var(--tc-picked); }
+.noodle-tc .nd-d.mid .nd-tri.d::after { background: hsl(var(--tc-picked)); }
 
 /* [P3] ONE peach card under the calendar, Save under it (noodle-tc-legend.js, owner 2026-10-31):
    the pip legend -- whose pip is whose, a swatch in the pip's own colour

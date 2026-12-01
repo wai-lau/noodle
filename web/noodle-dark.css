@@ -13,7 +13,7 @@
      cream     the title, type on rust, crop frame,     white
                tappable-day rings, the split diagonal
      peach     buttons, fields, cards                   deep chatsubo (a dark slab)
-     picked    a picked day's fill                      terminal green at 0.45
+     picked    a picked day's fill                      terminal green, ~0.32 over black
      rust      calendar heads, week column              dark gray slab
      sand..    the ground, top to foot                  black to dark gray
      gray      past / not-offered days                  noodle's gray
@@ -31,7 +31,7 @@ html:has(body.noodle-dark) {
   --tc-ink: var(--green-hsl);
   --tc-cream: var(--white-hsl);
   --tc-peach: 125 35% 13%;      /* deep chatsubo: green type on it 8:1 */
-  --tc-picked: hsl(var(--green-hsl) / 0.45);   /* old /noodle's picked fill; peach vanished beside the offered wash */
+  --tc-picked: 135 100% 16%;    /* terminal green at ~0.32 over black: peach vanished beside the offered wash, green/0.45 read too heavy (owner, 2026-12-01); a solid channel because green's four alpha steps are spent */
   --tc-rust: 0 0% 14%;          /* dark gray: white type on it 15:1 */
 
   /* the ground, top to foot */

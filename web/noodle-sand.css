@@ -17,7 +17,7 @@ html:has(body.noodle-sand) {
   --tc-ink: 162 55% 8%;       /* taridchange.com's #164b3a, deepened: all type */
   --tc-cream: 32 71% 96%;     /* #fcf5ed: the title, type on the rust */
   --tc-peach: 31 97% 88%;     /* #fee1c3: buttons, fields, cards, picked days */
-  --tc-picked: hsl(var(--tc-peach));   /* a picked day's fill: the peach */
+  --tc-picked: var(--tc-peach);   /* a picked day's fill: the peach */
   --tc-rust: 12 42% 34%;      /* #7b4132: calendar heads, banner, today */
 
   /* the ground: sand to clay. It stops at clay, not rust: text scrolls over
