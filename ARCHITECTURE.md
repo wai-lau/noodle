@@ -76,12 +76,14 @@ chevrons, the owner's chart).
 
 **Front ends and palettes** (`pages.SKINS`, `pages.PALETTES`; owner,
 2026-10-23 .. 2026-11-10). ONE backend, one set of polls, ONE page, served
-under two bases that differ ONLY in the palette the page opens on (owner rule, 2026-11-10 (wording removed)):
+under two bases that differ ONLY in the palette the page opens on (owner rule, 2026-11-10 (wording removed)). Since 2026-12-02 BOTH open on
+sand (owner: "default theme for both links should be the brown one"); the
+`SKINS` map stays so a base can differ again:
 
 | Base | Opens on | Look |
 |---|---|---|
-| `/noodle`, `/noodle/<slug>` | `noodle-dark` | noodle's black, white, gray, terminal + chatsubo green, the monospace; marigold for today only, red errors |
-| `/noodle-tc`, `/noodle-tc/<slug>` | `noodle-sand` | taridchange.com's sand-to-clay ground, rust, peach, deep green ink, Libre Baskerville + Almarai |
+| `/noodle`, `/noodle/<slug>` | `noodle-sand` (was `noodle-dark`) | `noodle-dark`: noodle's black, white, gray, terminal + chatsubo green, the monospace; marigold for today only, red errors |
+| `/noodle-tc`, `/noodle-tc/<slug>` | `noodle-sand` | `noodle-sand`: taridchange.com's sand-to-clay ground, rust, peach, deep green ink, Libre Baskerville + Almarai |
 
 - **Why two bases and not a redirect**: the page builds every link from its
   base (`data-base`: `noodle-admin.js` post-create redirect, `noodle-e2e.js`
@@ -211,7 +213,7 @@ session), smoke rows in `tests/test_smoke.py`.
 | `GET /api/noodle/{slug}` | public | poll JSON (`e2e.public` or `pages.public_poll`), `no-store` |
 | `POST /api/noodle/{slug}/vote` · `/settings` · `/remove` · `/rekey` | public | signed writes; dispatched by the STORED poll's `e2e` flag |
 | `POST /api/noodle/{slug}/ask` | public | Ask noodle (21h) |
-| `GET /noodle`, `GET /noodle-tc` | guest | start page (`/noodle-tc` opens on sand); the full strict CSP (21m), `no-store` |
+| `GET /noodle`, `GET /noodle-tc` | guest | start page (both open on sand); the full strict CSP (21m), `no-store` |
 | `POST /api/noodle-polls/new` | guest | mint a draft (21c) |
 | `GET/POST /api/noodle-polls`, `DELETE /api/noodle-polls/{ref}` | owner | list (file ids + mtimes only) / titled create (plain poll) / delete by slug or file id |
 | `GET /api/noodle-polls/created` | owner | per-day creation counts (21i) |

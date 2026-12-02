@@ -58,7 +58,7 @@ waits for DOMContentLoaded too, or asks lazily (`noodle-share.js`). Pinned by
 (`noodle-tc.css` + the wording table `noodle-tc-copy.js` + the pip legend
 `noodle-tc-legend.js`) and every TOKENS-ONLY palette sheet (`pages.PALETTES`:
 `noodle-dark.css`, `noodle-sand.css`); they differ ONLY by the palette they
-open on (dark / sand). Chevrons beside Create a poll and the poll title switch
+open on (both sand since 2026-12-02). Chevrons beside Create a poll and the poll title switch
 it, kept in this browser only (`noodle-palette.js`, localStorage). A new colour
 role in the structure is a new `--tc-*` token in BOTH palettes;
 `tests/test_noodle_skins.py` + `test_noodle_browser_tc.py` fail on any drift.

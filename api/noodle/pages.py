@@ -45,7 +45,9 @@ def _og(title: str, desc: str, path: str) -> str:
 # palette it opens on. The base stays a path, not a redirect: the page builds
 # every link from it (data-base), so a poll made or shared on /noodle-tc keeps
 # /noodle-tc links and its guests open on sand too. base -> default palette.
-SKINS = {"/noodle": "noodle-dark", "/noodle-tc": "noodle-sand"}
+# Both open on sand since 2026-12-02 (owner: "default theme for both links
+# should be the brown one"); the map stays so a base can differ again.
+SKINS = {"/noodle": "noodle-sand", "/noodle-tc": "noodle-sand"}
 
 # The PALETTES, in the order the chevrons step through them (noodle-palette.js;
 # owner rule, 2026-11-10 (wording removed)). Each is a sheet that declares
