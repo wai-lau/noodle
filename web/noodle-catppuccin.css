@@ -1,8 +1,12 @@
 /* noodle-catppuccin -- a PALETTE over the Tarid Change structure (noodle-tc.css),
    after the Catppuccin (Mocha) colour scheme (catppuccin.com). Owner, 2026-12-02: five
    new themes from popular editor palettes. Generated values, the scheme's own
-   hex in each comment; a dark scheme, so faces and voter inks follow
-   noodle-dark.css (the monospace, noodle.css's inks for a dark ground).
+   hex in each comment; a dark scheme, so voter inks follow noodle-dark.css
+   (noodle.css's inks for a dark ground).
+
+   EIGHT COLOURS, as many as noodle-dark.css's (owner, 2026-12-02): the
+   ground (its slabs are its own shades), the text, gray, the ink, the
+   weekend, today, errors, the link. Picked days and the texture reuse them.
 
    TOKENS ONLY, the same set and roles as noodle-dark.css
    (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
@@ -36,11 +40,16 @@ html:has(body.noodle-catppuccin) {
   --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
   --tc-shade: grayscale(1) brightness(0.55);
 
-  /* faces as noodle-dark.css: the monospace, Baskerville title, no italics */
-  --tc-serif: 'Noodle Glyphs', var(--tc-mono);
-  --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+  /* faces: Nunito: rounded and soft, like the pastels; the title stays
+     Baskerville on every palette (owner, 2026-12-02), no italics */
+  --tc-serif: 'Noodle Glyphs', 'TC Nunito', var(--tc-mono);
+  --tc-sans: 'Noodle Glyphs', 'TC Nunito', var(--tc-mono);
   --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: 217 92% 76%;   /* #89b4fa */
+
+  /* the ground's texture: a pastel mesh: mauve, blue, teal and peach blobs in the corners */
+  --tc-texture: radial-gradient(60% 40% at 0% 0%, hsl(var(--tc-ink) / 0.19), transparent 70%), radial-gradient(55% 35% at 100% 15%, hsl(var(--tc-link) / 0.16), transparent 70%), radial-gradient(60% 40% at 0% 100%, hsl(var(--tc-weekend) / 0.13), transparent 70%), radial-gradient(55% 35% at 100% 90%, hsl(var(--tc-marigold) / 0.13), transparent 70%);
+  --tc-title-glow: none;
 }
