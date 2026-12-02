@@ -87,6 +87,14 @@ sand (owner: "default theme for both links should be the brown one"); the
 | `/noodle`, `/noodle/<slug>` | `noodle-sand` (was `noodle-dark`) | `noodle-dark`: noodle's black, white, gray, terminal + chatsubo green, the monospace; marigold for today only, red errors |
 | `/noodle-tc`, `/noodle-tc/<slug>` | `noodle-sand` | `noodle-sand`: taridchange.com's sand-to-clay ground, rust, peach, deep green ink, Libre Baskerville + Almarai |
 
+**More palettes, chevrons only** (owner, 2026-12-02: five themes after popular
+editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-catppuccin` (Mocha),
+`-tokyo-night`. All dark, so each follows `noodle-dark`'s roles, faces and
+voter inks; the scheme's own hex sits in each sheet's comments with the
+measured contrast. Picked day = the accent at 0.22 over the ground (type on
+it 3.9-6.9:1, plus the number shadow). Chevron order = `PALETTES` order:
+sand, dark, then these five.
+
 - **Why two bases and not a redirect**: the page builds every link from its
   base (`data-base`: `noodle-admin.js` post-create redirect, `noodle-e2e.js`
   `ndeLink`, `noodle-share.js`), so a poll made on /noodle-tc shares
