@@ -110,6 +110,9 @@ noodle-tc default to the tc color scheme"):
   drawn in CSS: noodle's font has no chevron glyph) sit either side of Create
   a poll on the start page and of the title on a poll, and step through
   PALETTES, wrapping (owner, 2026-11-10: "more color schemes to come").
+  Each carries tiny captions (`.nd-pal-cap`, `--tc-fs-tiny` 9px, the one
+  thing under the 16px floor, by owner request 2026-12-02): prev/next above
+  the chevron, theme below, half a line clear of its ink.
   `noodle-palette.js` runs FIRST in the body, before anything paints, applies
   `localStorage noodle.palette` (this browser only: never a cookie, never
   sent; one choice for both bases) by swapping the body class, and sets or
