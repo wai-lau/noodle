@@ -91,9 +91,11 @@ body.noodle-tc::before {
 
 body.noodle-tc {
   /* [P1] type sizes: 18px body (and every field, past iOS's 16px zoom-on-focus
-     floor), 16px the smallest anything gets; [P2] reading line height */
+     floor), 16px the smallest anything gets but the chevron captions (owner
+     asked for tiny, 2026-12-02); [P2] reading line height */
   --tc-fs-body: 18px;
   --tc-fs-small: 16px;
+  --tc-fs-tiny: 9px;    /* the chevrons' prev/next + theme captions */
   --tc-lh: 1.5;
   --tc-press: 3px;    /* [P5] the pressable lip under a button */
   --tc-weekcol: 28px;   /* the calendar's week column: just the month's name */

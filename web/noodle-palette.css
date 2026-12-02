@@ -26,6 +26,7 @@
   padding: 0;
   border: none;
   background: none;
+  font-family: inherit;
   color: hsl(var(--tc-ink));
   cursor: pointer;
 }
@@ -44,3 +45,16 @@
 .noodle-tc .nd-pal.next::before { transform: translateX(-2px) rotate(-135deg); }
 
 .noodle-tc .nd-pal:focus-visible { outline: 2px solid hsl(var(--tc-ink)); outline-offset: 2px; }
+
+/* the captions (owner, 2026-12-02): prev/next above the chevron, theme below,
+   half a line of air from the chevron's ink (about 17px tall, centred) */
+.noodle-tc .nd-pal-cap {
+  position: absolute;
+  inset-inline: -8px;
+  font-size: var(--tc-fs-tiny);
+  line-height: var(--lh-none);
+  text-align: center;
+  pointer-events: none;
+}
+.noodle-tc .nd-pal-cap.top { bottom: calc(50% + 8.5px + 0.5em); }
+.noodle-tc .nd-pal-cap.bot { top: calc(50% + 8.5px + 0.5em); }
