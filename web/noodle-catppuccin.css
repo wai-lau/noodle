@@ -1,0 +1,46 @@
+/* noodle-catppuccin -- a PALETTE over the Tarid Change structure (noodle-tc.css),
+   after the Catppuccin (Mocha) colour scheme (catppuccin.com). Owner, 2026-12-02: five
+   new themes from popular editor palettes. Generated values, the scheme's own
+   hex in each comment; a dark scheme, so faces and voter inks follow
+   noodle-dark.css (the monospace, noodle.css's inks for a dark ground).
+
+   TOKENS ONLY, the same set and roles as noodle-dark.css
+   (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
+   CONTRAST, WCAG, measured 2026-12-02: ink on peach 6.2:1, on the
+   ground 8.1-9.2:1, on a picked day 5.1:1; cream on rust
+   6.3:1; errors 7.1:1; today 9.3:1. */
+html:has(body.noodle-catppuccin) {
+  --tc-ink: 267 84% 81%;   /* #cba6f7 */
+  --tc-cream: 226 64% 88%;   /* #cdd6f4 */
+  --tc-peach: 237 16% 23%;   /* #313244: buttons, fields, cards */
+  --tc-picked: 256 20% 29%;   /* #cba6f7 at 0.22 over #1e1e2e */
+  --tc-rust: 234 13% 31%;   /* #45475a: calendar heads, week column */
+
+  /* the ground, top to foot */
+  --tc-sand: 240 21% 15%;   /* #1e1e2e */
+  --tc-amber: 240 21% 12%;   /* #181825 */
+  --tc-clay: 240 23% 9%;   /* #11111b */
+  --tc-ground-foot: 240 23% 9%;
+
+  /* noodle's accents */
+  --tc-gray: 231 11% 47%;   /* #6c7086: past / not-offered days */
+  --tc-weekend: 170 57% 73%;   /* #94e2d5 */
+  --tc-marigold: 23 92% 75%;   /* #fab387: today only */
+  --tc-ember: 343 81% 75%;   /* #f38ba8: errors */
+
+  /* roles */
+  --tc-today: var(--tc-marigold);
+  --tc-reason: var(--tc-ember);
+  --tc-alarm: var(--tc-ember);
+  --tc-alarm-ground: var(--tc-sand);
+  --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
+  --tc-shade: grayscale(1) brightness(0.55);
+
+  /* faces as noodle-dark.css: the monospace, Baskerville title, no italics */
+  --tc-serif: 'Noodle Glyphs', var(--tc-mono);
+  --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-em: normal;
+  --tc-label: var(--tc-cream);
+  --tc-link: 217 92% 76%;   /* #89b4fa */
+}

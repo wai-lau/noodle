@@ -1,0 +1,46 @@
+/* noodle-gruvbox -- a PALETTE over the Tarid Change structure (noodle-tc.css),
+   after the Gruvbox (dark) colour scheme (morhetz/gruvbox). Owner, 2026-12-02: five
+   new themes from popular editor palettes. Generated values, the scheme's own
+   hex in each comment; a dark scheme, so faces and voter inks follow
+   noodle-dark.css (the monospace, noodle.css's inks for a dark ground).
+
+   TOKENS ONLY, the same set and roles as noodle-dark.css
+   (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
+   CONTRAST, WCAG, measured 2026-12-02: ink on peach 8.5:1, on the
+   ground 10.7-12.0:1, on a picked day 6.9:1; cream on rust
+   7.8:1; errors 4.3:1; today 5.8:1. */
+html:has(body.noodle-gruvbox) {
+  --tc-ink: 43 59% 81%;   /* #ebdbb2 */
+  --tc-cream: 48 87% 88%;   /* #fbf1c7 */
+  --tc-peach: 20 5% 22%;   /* #3c3836: buttons, fields, cards */
+  --tc-picked: 60 29% 22%;   /* #b8bb26 at 0.22 over #282828 */
+  --tc-rust: 22 7% 29%;   /* #504945: calendar heads, week column */
+
+  /* the ground, top to foot */
+  --tc-sand: 0 0% 16%;   /* #282828 */
+  --tc-amber: 0 0% 14%;   /* #242424 */
+  --tc-clay: 195 6% 12%;   /* #1d2021 */
+  --tc-ground-foot: 195 6% 12%;
+
+  /* noodle's accents */
+  --tc-gray: 30 12% 51%;   /* #928374: past / not-offered days */
+  --tc-weekend: 104 35% 62%;   /* #8ec07c */
+  --tc-marigold: 27 99% 55%;   /* #fe8019: today only */
+  --tc-ember: 6 96% 59%;   /* #fb4934: errors */
+
+  /* roles */
+  --tc-today: var(--tc-marigold);
+  --tc-reason: var(--tc-ember);
+  --tc-alarm: var(--tc-ember);
+  --tc-alarm-ground: var(--tc-sand);
+  --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
+  --tc-shade: grayscale(1) brightness(0.55);
+
+  /* faces as noodle-dark.css: the monospace, Baskerville title, no italics */
+  --tc-serif: 'Noodle Glyphs', var(--tc-mono);
+  --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-em: normal;
+  --tc-label: var(--tc-cream);
+  --tc-link: 157 16% 58%;   /* #83a598 */
+}

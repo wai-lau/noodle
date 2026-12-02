@@ -57,7 +57,16 @@ SKINS = {"/noodle": "noodle-sand", "/noodle-tc": "noodle-sand"}
 # iOS/Android tint the browser bars, or None for none -- then iOS Safari fades
 # its bars over the page, as taridchange.com does, instead of painting a solid
 # band (owner, 2026-10-23).
-PALETTES = {"noodle-dark": "#000", "noodle-sand": None}
+# The editor-scheme five (owner, 2026-12-02) tint the bars their own ground.
+PALETTES = {
+    "noodle-sand": None,
+    "noodle-dark": "#000",
+    "noodle-gruvbox": "#282828",
+    "noodle-dracula": "#282a36",
+    "noodle-nord": "#2e3440",
+    "noodle-catppuccin": "#1e1e2e",
+    "noodle-tokyo-night": "#1a1b26",
+}
 
 
 def _page(title: str, body: str, og: str = "", base: str = "/noodle") -> str:
