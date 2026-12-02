@@ -65,4 +65,6 @@ html:has(body.noodle-dark) {
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: var(--cyan-hsl);   /* chrome.css's link blue */
+  --tc-texture: none;   /* the grain alone over the gradient */
+  --tc-title-glow: none;
 }

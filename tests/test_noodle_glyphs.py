@@ -111,6 +111,10 @@ def test_rendered_glyphs_are_one_cell_wide(browser, base_url, noodle_slug):
         # seal glyphs any more (no seal art), so the browser has not fetched
         # them, and an unloaded glyph measures in a fallback face
         page.evaluate("(gs) => document.fonts.load('16px \"Noodle Glyphs\"', gs.join(''))", glyphs)
+        # and the monospace the 'M' reference is measured in: the page opens on
+        # sand (2026-12-02), which draws nothing in it, so it is not loaded yet
+        page.evaluate("""() => document.fonts.load('16px ' +
+            getComputedStyle(document.documentElement).getPropertyValue('--tc-mono'), 'M')""")
         widths = page.evaluate(
             """(gs) => { const s = document.createElement('span');
               s.style.cssText = 'position:absolute;white-space:pre;font-family:"Noodle Glyphs",var(--tc-mono)';

@@ -9,8 +9,15 @@
   width: fit-content;
   margin: var(--space-6) auto calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   line-height: var(--lh-none);
+  background: hsl(var(--tc-ink));
+  mask: url('/favicon.png') center / contain no-repeat;
 }
-.nd-home img { display: block; width: var(--space-7); height: var(--space-7); image-rendering: pixelated; }
+
+/* the link is drawn in the palette's ink (owner, 2026-12-02: "match the main theme
+   color, and make it 2x bigger"): the favicon is one flat silhouette, so it
+   is the MASK and the ink is the paint; the img stays, invisible, for its box
+   and its alt (the background + mask on .nd-home above) */
+.nd-home img { display: block; width: calc(var(--space-7) * 2); height: calc(var(--space-7) * 2); opacity: 0; }
 
 /* the /noodle start page fills the screen (#noodle-admin, min-height 100dvh,
    title centred), so an in-flow link would sit below the fold: there it is

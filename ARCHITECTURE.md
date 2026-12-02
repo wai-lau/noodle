@@ -89,11 +89,27 @@ sand (owner: "default theme for both links should be the brown one"); the
 
 **More palettes, chevrons only** (owner, 2026-12-02: five themes after popular
 editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-catppuccin` (Mocha),
-`-tokyo-night`. All dark, so each follows `noodle-dark`'s roles, faces and
-voter inks; the scheme's own hex sits in each sheet's comments with the
-measured contrast. Picked day = the accent at 0.22 over the ground (type on
-it 3.9-6.9:1, plus the number shadow). Chevron order = `PALETTES` order:
-sand, dark, then these five.
+`-tokyo-night`, all dark, generated from each scheme's own hex (in the sheet's
+comments, with the measured contrast). Owner's rules, same day:
+- **Eight colours each, as `noodle-dark`**: ground (its slabs are its own
+  shades), text, gray, ink, weekend, today, errors, link. Picked days are the
+  ink at 0.22 over the ground; textures and glows are built from the palette's
+  own tokens (`hsl(var(--tc-ink) / a)`), so they cannot add a ninth.
+- **A different text face per palette, the title always Baskerville**: sand
+  Almarai, dark Iosevka, Gruvbox IBM Plex Mono, Dracula Fira Code, Nord Rubik,
+  Catppuccin Nunito, Tokyo Night Exo 2 (`@font-face` in `noodle-tc.css`,
+  latin woff2 from fontsource, OFL: `web/fonts/OFL-NOTICE.txt`; a face loads
+  only when its palette is on).
+- **`--tc-texture`** (layers between the grain and the gradient; `none` on
+  sand and dark): Gruvbox a lamp-glow, Dracula a purple haze, Nord an aurora,
+  Catppuccin a pastel mesh, Tokyo Night scanlines over a city glow.
+  **`--tc-title-glow`** (`text-shadow` on the title, `none` but Dracula and
+  Tokyo Night).
+- Chevron order = `PALETTES` order: sand, dark, then these five.
+
+**The home favicon is drawn in the palette's ink** (`noodle-home.css`, owner
+2026-12-02), at 40px: the favicon is one flat silhouette, so it is the link's
+CSS `mask` over an ink background; the `img` stays, invisible, for box and alt.
 
 - **Why two bases and not a redirect**: the page builds every link from its
   base (`data-base`: `noodle-admin.js` post-create redirect, `noodle-e2e.js`

@@ -50,6 +50,80 @@
   font-display: swap;
 }
 
+/* the editor-scheme palettes' text faces (owner, 2026-12-02: "choose
+   appropriate font for each"; the title stays Baskerville on every one).
+   Latin subsets from fontsource, OFL (fonts/OFL-NOTICE.txt); a face is only
+   fetched when a palette uses it. */
+@font-face {
+  font-family: 'TC Plex Mono';
+  src: url('/fonts/tc-ibm-plex-mono-400.woff2?v=1') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Plex Mono';
+  src: url('/fonts/tc-ibm-plex-mono-700.woff2?v=1') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Fira Code';
+  src: url('/fonts/tc-fira-code-400.woff2?v=1') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Fira Code';
+  src: url('/fonts/tc-fira-code-700.woff2?v=1') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Rubik';
+  src: url('/fonts/tc-rubik-400.woff2?v=1') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Rubik';
+  src: url('/fonts/tc-rubik-700.woff2?v=1') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Nunito';
+  src: url('/fonts/tc-nunito-400.woff2?v=1') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Nunito';
+  src: url('/fonts/tc-nunito-700.woff2?v=1') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Exo 2';
+  src: url('/fonts/tc-exo-2-400.woff2?v=1') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Exo 2';
+  src: url('/fonts/tc-exo-2-700.woff2?v=1') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* the ORIGINAL monospace, kept before body re-points --font-mono below: the
    copy button's icon glyph is drawn from it (and noodle-dark.css's every
    face). Read on html, where the token still holds chrome.css's value, and
@@ -85,6 +159,7 @@ body.noodle-tc::before {
   pointer-events: none;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--tc-texture),   /* a palette's glows / lines over its gradient, or none */
     linear-gradient(180deg, hsl(var(--tc-sand)) 0%, hsl(var(--tc-amber)) 55%, hsl(var(--tc-clay)) 100%);
 }
 
@@ -140,6 +215,7 @@ body.noodle-tc {
   box-sizing: border-box;
   width: 100%;
   font-family: var(--tc-title-face);
+  text-shadow: var(--tc-title-glow);
   font-weight: var(--fw-normal);
   font-size: clamp(2rem, 9vw, 3.25rem);
   line-height: var(--lh-tight);
@@ -674,5 +750,5 @@ body.noodle-tc {
   padding: 0;
   font-style: var(--tc-em);
   font-size: clamp(2.5rem, 12vw, 4rem);
-  text-shadow: none;
+  text-shadow: var(--tc-title-glow);
 }
