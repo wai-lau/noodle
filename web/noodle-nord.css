@@ -1,19 +1,23 @@
 /* noodle-nord -- a PALETTE over the Tarid Change structure (noodle-tc.css),
    after the Nord (Polar Night + Frost) colour scheme (nordtheme.com). Owner, 2026-12-02: five
    new themes from popular editor palettes. Generated values, the scheme's own
-   hex in each comment; a dark scheme, so faces and voter inks follow
-   noodle-dark.css (the monospace, noodle.css's inks for a dark ground).
+   hex in each comment; a dark scheme, so voter inks follow noodle-dark.css
+   (noodle.css's inks for a dark ground).
+
+   EIGHT COLOURS, as many as noodle-dark.css's (owner, 2026-12-02): the
+   ground (its slabs are its own shades), the text, gray, the ink, the
+   weekend, today, errors, the link. Picked days and the texture reuse them.
 
    TOKENS ONLY, the same set and roles as noodle-dark.css
    (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
    CONTRAST, WCAG, measured 2026-12-02: ink on peach 5.0:1, on the
-   ground 6.2-7.0:1, on a picked day 4.8:1; cream on rust
+   ground 6.2-7.0:1, on a picked day 4.0:1; cream on rust
    6.4:1; errors 4.4:1; today 8.0:1. */
 html:has(body.noodle-nord) {
   --tc-ink: 193 43% 67%;   /* #88c0d0 */
   --tc-cream: 218 27% 94%;   /* #eceff4 */
   --tc-peach: 222 16% 28%;   /* #3b4252: buttons, fields, cards */
-  --tc-picked: 217 21% 28%;   /* #5e81ac at 0.22 over #2e3440 */
+  --tc-picked: 206 19% 32%;   /* #88c0d0 at 0.22 over #2e3440 */
   --tc-rust: 220 16% 36%;   /* #4c566a: calendar heads, week column */
 
   /* the ground, top to foot */
@@ -36,11 +40,16 @@ html:has(body.noodle-nord) {
   --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
   --tc-shade: grayscale(1) brightness(0.55);
 
-  /* faces as noodle-dark.css: the monospace, Baskerville title, no italics */
-  --tc-serif: 'Noodle Glyphs', var(--tc-mono);
-  --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+  /* faces: Rubik: the face of nordtheme.com, clean and round; the title stays
+     Baskerville on every palette (owner, 2026-12-02), no italics */
+  --tc-serif: 'Noodle Glyphs', 'TC Rubik', var(--tc-mono);
+  --tc-sans: 'Noodle Glyphs', 'TC Rubik', var(--tc-mono);
   --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: 179 25% 65%;   /* #8fbcbb */
+
+  /* the ground's texture: an aurora: green, teal and frost bands across the top */
+  --tc-texture: radial-gradient(55% 22% at 22% 6%, hsl(var(--tc-weekend) / 0.26), transparent 70%), radial-gradient(65% 20% at 68% 11%, hsl(var(--tc-link) / 0.22), transparent 70%), radial-gradient(45% 18% at 48% 19%, hsl(var(--tc-ink) / 0.16), transparent 70%);
+  --tc-title-glow: none;
 }

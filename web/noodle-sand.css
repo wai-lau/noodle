@@ -49,6 +49,8 @@ html:has(body.noodle-sand) {
   --tc-em: italic;                     /* the headings' slant */
   --tc-label: var(--tc-ink);           /* "Share this link", "Or describe your availability" */
   --tc-link: var(--tc-ink);            /* the end-to-end note's link */
+  --tc-texture: none;   /* the grain alone over the gradient */
+  --tc-title-glow: none;
 }
 
 /* VOTER INKS (noodle-ink.js: a key's hashed home colour; noodle.css's set is

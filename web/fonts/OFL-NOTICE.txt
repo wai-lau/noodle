@@ -1,0 +1,11 @@
+The tc-*.woff2 faces here are latin subsets of fonts released under the
+SIL Open Font License 1.1 (https://openfontlicense.org), served unmodified
+from the fontsource builds (https://fontsource.org):
+
+  tc-libre-baskerville-*   Libre Baskerville   (c) Impallari Type
+  tc-almarai-*             Almarai             (c) Boutros Fonts
+  tc-ibm-plex-mono-*       IBM Plex Mono       (c) IBM Corp.
+  tc-fira-code-*           Fira Code           (c) The Fira Code Project Authors
+  tc-rubik-*               Rubik               (c) The Rubik Project Authors
+  tc-nunito-*              Nunito              (c) The Nunito Project Authors
+  tc-exo-2-*               Exo 2               (c) The Exo 2 Project Authors
