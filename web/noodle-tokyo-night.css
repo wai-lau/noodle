@@ -1,0 +1,46 @@
+/* noodle-tokyo-night -- a PALETTE over the Tarid Change structure (noodle-tc.css),
+   after the Tokyo Night colour scheme (enkia/tokyo-night-vscode-theme). Owner, 2026-12-02: five
+   new themes from popular editor palettes. Generated values, the scheme's own
+   hex in each comment; a dark scheme, so faces and voter inks follow
+   noodle-dark.css (the monospace, noodle.css's inks for a dark ground).
+
+   TOKENS ONLY, the same set and roles as noodle-dark.css
+   (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
+   CONTRAST, WCAG, measured 2026-12-02: ink on peach 5.3:1, on the
+   ground 6.8-7.3:1, on a picked day 4.5:1; cream on rust
+   5.5:1; errors 6.5:1; today 8.4:1. */
+html:has(body.noodle-tokyo-night) {
+  --tc-ink: 221 89% 72%;   /* #7aa2f7 */
+  --tc-cream: 229 73% 86%;   /* #c0caf5 */
+  --tc-peach: 228 23% 21%;   /* #292e42: buttons, fields, cards */
+  --tc-picked: 224 28% 26%;   /* #7aa2f7 at 0.22 over #1a1b26 */
+  --tc-rust: 229 23% 33%;   /* #414868: calendar heads, week column */
+
+  /* the ground, top to foot */
+  --tc-sand: 235 19% 13%;   /* #1a1b26 */
+  --tc-amber: 240 15% 10%;   /* #16161e */
+  --tc-clay: 240 16% 9%;   /* #13131a */
+  --tc-ground-foot: 240 16% 9%;
+
+  /* noodle's accents */
+  --tc-gray: 231 20% 54%;   /* #737aa2: past / not-offered days */
+  --tc-weekend: 261 85% 79%;   /* #bb9af7 */
+  --tc-marigold: 22 100% 70%;   /* #ff9e64: today only */
+  --tc-ember: 349 89% 72%;   /* #f7768e: errors */
+
+  /* roles */
+  --tc-today: var(--tc-marigold);
+  --tc-reason: var(--tc-ember);
+  --tc-alarm: var(--tc-ember);
+  --tc-alarm-ground: var(--tc-sand);
+  --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
+  --tc-shade: grayscale(1) brightness(0.55);
+
+  /* faces as noodle-dark.css: the monospace, Baskerville title, no italics */
+  --tc-serif: 'Noodle Glyphs', var(--tc-mono);
+  --tc-sans: 'Noodle Glyphs', var(--tc-mono);
+  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-em: normal;
+  --tc-label: var(--tc-cream);
+  --tc-link: 202 100% 75%;   /* #7dcfff */
+}

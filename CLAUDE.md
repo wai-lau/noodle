@@ -57,7 +57,7 @@ waits for DOMContentLoaded too, or asks lazily (`noodle-share.js`). Pinned by
 `/noodle-tc` serve the same templates, JS and Tarid Change structure
 (`noodle-tc.css` + the wording table `noodle-tc-copy.js` + the pip legend
 `noodle-tc-legend.js`) and every TOKENS-ONLY palette sheet (`pages.PALETTES`:
-`noodle-dark.css`, `noodle-sand.css`); they differ ONLY by the palette they
+`noodle-sand.css`, `noodle-dark.css` + five editor-scheme sheets, 2026-12-02); they differ ONLY by the palette they
 open on (both sand since 2026-12-02). Chevrons beside Create a poll and the poll title switch
 it, kept in this browser only (`noodle-palette.js`, localStorage). A new colour
 role in the structure is a new `--tc-*` token in BOTH palettes;
