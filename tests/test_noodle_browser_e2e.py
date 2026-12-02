@@ -129,7 +129,7 @@ def test_an_end_to_end_poll_from_draft_to_rekey(browser, base_url):
             bare.goto(f"{base_url}/noodle/{slug}")
             bare.wait_for_selector("#nd-banner:not([hidden])", timeout=10000)
             assert "incomplete" in bare.inner_text("#nd-banner")
-            assert bare.title() == "Find a time"
+            assert bare.title() == "Noodle: Find a Time"   # pages.TAB_DEFAULT: no title of its own
         finally:
             bare.close()
     finally:

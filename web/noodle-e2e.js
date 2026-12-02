@@ -242,6 +242,14 @@ async function ndeView(raw) {
     sealed: all.length + (raw.head ? 1 : 0), opened: opened };
 }
 
+// The tab title: the poll's, or the default when it has none of its own
+// (noodle/pages.py TAB_DEFAULT and _tab, which this mirrors).
+var NDE_TAB_DEFAULT = 'Noodle: Find a Time';
+function ndeTab(title) {
+  var t = (title || '').trim();
+  return ['', 'title', 'untitled noodle'].indexOf(t) >= 0 ? NDE_TAB_DEFAULT : 'noodle: ' + t;
+}
+
 // The title + note the server could not write into the page.
 function ndeShowTexts() {
   var p = NDV.poll;
@@ -249,7 +257,7 @@ function ndeShowTexts() {
     var el = ndv$(x[0]);
     if (!el.isContentEditable && NDV[x[2]] === undefined) el.textContent = p[x[1]] || '';
   });
-  document.title = 'noodle: ' + p.title;
+  document.title = ndeTab(p.title);
   if (window.ndevShow) window.ndevShow();
   if (p.sealed && !p.opened) ndvBanner("this link's key does not open this poll. ask whoever sent it for the whole link.");
 }

@@ -132,6 +132,18 @@ def _kdf_attrs() -> str:
     return html.escape(json.dumps(kdf), quote=True)
 
 
+# The TAB title when a page has no real poll title (owner, 2026-12-02: "rename
+# the tab title to Noodle: Find a Time when it doesn't have an official
+# title"): the start page, a sealed poll before the browser opens it, and a
+# poll still on its placeholder. noodle-e2e.js mirrors it (NDE_TAB_DEFAULT).
+TAB_DEFAULT = "Noodle: Find a Time"
+_UNTITLED = ("", "title", "untitled noodle")   # drafts.UNTITLED + the pre-2026-10-03 one
+
+
+def _tab(title: str) -> str:
+    return TAB_DEFAULT if title.strip() in _UNTITLED else f"noodle: {title}"
+
+
 def vote_page(poll: dict, draft: str = "", base: str = "/noodle") -> str:
     # an END-TO-END poll's title and note are sealed (e2e.py): the server has
     # none to write, so the page and its link preview say just "noodle" and
@@ -152,7 +164,7 @@ def vote_page(poll: dict, draft: str = "", base: str = "/noodle") -> str:
         BASE=base,
     )
     og = _og("noodle" if sealed else shown, note, f"{base}/{poll['slug']}")
-    return _page("noodle" if sealed else f"noodle: {shown}", body, og, base)
+    return _page(TAB_DEFAULT if sealed else _tab(shown), body, og, base)
 
 
 # Whether a request is the OWNER's, HANDED IN by the app (routers.py
@@ -166,7 +178,7 @@ def set_owner(fn) -> None:
 
 
 def admin_page(base: str = "/noodle") -> str:
-    return _page("noodle", _tmpl("noodle-admin.html"), _og("noodle", "", base), base)
+    return _page(TAB_DEFAULT, _tmpl("noodle-admin.html"), _og("noodle", "", base), base)
 
 
 def public_poll(poll: dict) -> dict:
