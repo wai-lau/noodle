@@ -105,6 +105,12 @@ comments, with the measured contrast). Owner's rules, same day:
   Tokyo Night).
 - Chevron order = `PALETTES` order: sand, dark, then these five.
 
+**The tab title** is the poll's ("noodle: X", shown as just X by the wording
+table), or `pages.TAB_DEFAULT` "Noodle: Find a Time" when there is no real one:
+the start page, a sealed poll before it opens, a poll on its "title"
+placeholder (owner, 2026-12-02). `noodle-e2e.js` `ndeTab` mirrors `_tab`;
+the wording test exempts that one string from its no-"noodle" rule.
+
 **The home favicon is drawn in the palette's ink** (`noodle-home.css`, owner
 2026-12-02), at 40px: the favicon is one flat silhouette, so it is the link's
 CSS `mask` over an ink background; the `img` stays, invisible, for box and alt.

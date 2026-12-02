@@ -53,6 +53,8 @@ def _shown(page):
 
 def _no_leaks(page, where):
     for text in _shown(page):
+        if text == pages.TAB_DEFAULT:   # the owner's own tab title (2026-12-02) names noodle on purpose
+            continue
         hit = [w for w in LEAKS if w in text.lower()]
         assert not hit, f"{where}: noodle's own wording {hit!r} in {text!r}"
 
