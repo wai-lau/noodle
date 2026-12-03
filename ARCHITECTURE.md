@@ -126,7 +126,9 @@ varied punctuation and formatting, (wording removed); sand "Find a time."):
 DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
 wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
 one-cell `…` cramps the serif faces). Gruvbox: lowercase, no punctuation (owner).
-Dracula's title face is Pacifico (owner: (wording removed)), its text stays Fira.
+Dracula's title face is Mali (owner: (wording removed), then "Mali"), its text stays Fira.
+No headline is italic (sand's slant dropped, owner); Nord is bold "Find a time."; the dark
+palette's ends on a blinking block caret in place of its "..." (with both it wrapped) (`.nd-caret`, steady under reduced motion).
 "Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
 (wording removed); the faces set it 156-192px).
 
