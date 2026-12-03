@@ -34,14 +34,14 @@ function ndpTheme(color) {
 
 // the start page's HEADLINE, said in each palette's own voice (owner,
 // 2026-12-03: punctuation and formatting varied, "keep them on theme"; sand
-// "should end with a period"). Fixed markup, never user text. One line at
+// "should end with a period"; no italics). Dark's caret blinks. Fixed markup, never user text. One line at
 // 4rem on a phone, so the button under it stays put.
 var NDP_BRAND = {
   'noodle-sand': 'Find a time.',
-  'noodle-dark': '<b>Find</b> a time...',
+  'noodle-dark': '<b>Find</b> a time<span class="nd-caret" aria-hidden="true"></span>',
   'noodle-gruvbox': 'find a <u>time</u>',
-  'noodle-dracula': 'Find a <i>time</i>',   // Fira is wide: "..." wrapped it
-  'noodle-nord': 'Find a time?',
+  'noodle-dracula': 'Find a time',
+  'noodle-nord': '<b>Find a time.</b>',
   'noodle-catppuccin': 'Find a <b>time</b>!',
   'noodle-tokyo-night': '<u>Find</u> a <i>time</i>',
 };

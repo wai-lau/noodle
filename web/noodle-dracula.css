@@ -41,10 +41,10 @@ html:has(body.noodle-dracula) {
   --tc-shade: grayscale(1) brightness(0.55);
 
   /* faces: Fira Code, the face Dracula's own site and ports use, no italics;
-     the title wears Pacifico instead (owner, 2026-12-03) */
+     the title wears Mali instead (owner, 2026-12-03) */
   --tc-serif: 'Noodle Glyphs', 'TC Fira Code', var(--tc-mono);
   --tc-sans: 'Noodle Glyphs', 'TC Fira Code', var(--tc-mono);
-  --tc-title-face: 'Noodle Glyphs', 'TC Pacifico', var(--tc-serif);   /* owner rule, 2026-12-03 (wording removed) */
+  --tc-title-face: 'Noodle Glyphs', 'TC Mali', var(--tc-serif);   /* owner rule, 2026-12-03 (wording removed), "Mali" */
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: 191 97% 77%;   /* #8be9fd */
