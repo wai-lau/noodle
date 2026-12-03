@@ -111,11 +111,18 @@
 }
 
 /* Dracula's TITLE face only (owner, 2026-12-03: "something more girly and
-   cute"); its text stays Fira Code. One weight. */
+   cute", then "Mali"); its text stays Fira Code. */
 @font-face {
-  font-family: 'TC Pacifico';
-  src: url('/fonts/tc-pacifico-400.woff2?v=1') format('woff2');
+  font-family: 'TC Mali';
+  src: url('/fonts/tc-mali-400.woff2?v=1') format('woff2');
   font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TC Mali';
+  src: url('/fonts/tc-mali-700.woff2?v=1') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -757,7 +764,26 @@ body.noodle-tc {
   margin: 0 0 var(--space-8);
   border: none;
   padding: 0;
-  font-style: var(--tc-em);
+  font-style: normal;   /* sand's slant too (owner, 2026-12-03: "no italics") */
   font-size: clamp(2.5rem, 12vw, 4rem);
   text-shadow: var(--tc-title-glow);
+}
+
+/* the dark palette's headline ends on a blinking block caret (owner,
+   2026-12-03: "blinking cursor at end for matrix green one"; noodle-palette.js
+   NDP_BRAND). Steady for anyone who asks for less motion. */
+.noodle-tc .nd-brand .nd-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: currentcolor;
+  animation: nd-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes nd-caret-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .noodle-tc .nd-brand .nd-caret { animation: none; }
 }
