@@ -1,31 +1,35 @@
 /* noodle-sand -- /noodle-tc's PALETTE and FACES over the Tarid Change
-   structure (noodle-tc.css, pages.SKINS). taridchange.com's look, MUTED
-   (owner, 2026-10-23: its orange was too saturated): a soft sand-to-clay
-   ground with grain ending in a deep rust, Libre Baskerville headings,
-   Almarai text, peach buttons.
+   structure (noodle-tc.css, pages.SKINS). COFFEE since 2026-12-03 (owner:
+   "pick new colors for tc one / make it coffee themed (color wise)"): a
+   crema-to-latte ground with grain, espresso type, steamed-milk buttons and
+   mocha calendar heads, which the titles wear too (owner: "re-use calendar
+   header brown for titles"). It was taridchange.com's look, muted (owner,
+   2026-10-23), sand to clay with a deep green ink. Libre Baskerville
+   headings, Almarai text, kept. The name stays: noodle-sand is the default
+   in pages.SKINS and in hosts' saved polls.
 
    TOKENS ONLY: every --tc-* token noodle-tc.css reads, and the same set as
    noodle-dark.css, /noodle's palette (tests/test_noodle_skins.py). Fonts are
    self-hosted (@font-face in noodle-tc.css; the vote page's CSP allows
    font-src 'self' only).
 
-   [P4] CONTRAST, WCAG, measured 2026-10-23: ink on sand 7.8:1, on amber
-   6.3:1, on clay 4.9:1, on peach 13.7:1; cream on the rust 7.4:1. Type is the
-   ink everywhere except ON the rust (the calendar heads, the banner), which
-   is cream. */
+   [P4] CONTRAST, WCAG, measured 2026-12-03: ink on crema 11.7:1, on latte
+   9.5:1, on caramel 7.1:1, on milk 13.5:1; cream on mocha 7.7:1; mocha (the
+   titles) on crema 5.8:1, on latte 4.7:1. Type is the ink everywhere except
+   ON the mocha (the calendar heads, the banner), which is cream. */
 html:has(body.noodle-sand) {
-  --tc-ink: 162 55% 8%;       /* taridchange.com's #164b3a, deepened: all type */
-  --tc-cream: 32 71% 96%;     /* #fcf5ed: the title, type on the rust */
-  --tc-peach: 31 97% 88%;     /* #fee1c3: buttons, fields, cards, picked days */
+  --tc-ink: 18 45% 11%;       /* #2a1810 espresso: all type */
+  --tc-cream: 35 68% 95%;     /* #fbf4ea: type on the mocha */
+  --tc-peach: 35 62% 88%;     /* #f3e3cc steamed milk: buttons, fields, cards, picked days */
   --tc-picked: var(--tc-peach);   /* a picked day's fill: the peach */
-  --tc-rust: 12 42% 34%;      /* #7b4132: calendar heads, banner, today */
+  --tc-rust: 20 38% 30%;      /* #6b4430 mocha: calendar heads, banner, today, titles */
 
-  /* the ground: sand to clay. It stops at clay, not rust: text scrolls over
-     every stop, and the ink holds 4.9:1 on clay but not on the rust */
-  --tc-sand: 30 45% 66%;      /* #cfa881: the top */
-  --tc-amber: 26 42% 60%;     /* #c4936e */
-  --tc-clay: 20 38% 54%;      /* #b67b5d */
-  --tc-ground-foot: 21 32% 48%;   /* the foot as it shows under the grain, measured */
+  /* the ground: crema to caramel. It stops at caramel, not mocha: text
+     scrolls over every stop, and the ink holds 7.1:1 there */
+  --tc-sand: 33 46% 82%;      /* #e6d3bc crema: the top */
+  --tc-amber: 32 43% 73%;     /* #d8bd9e latte */
+  --tc-clay: 29 39% 63%;      /* #c6a07d caramel */
+  --tc-ground-foot: 28 33% 56%;   /* #b48d6b: the foot under the grain */
 
   /* noodle's accents, all one ink here: no colour says anything alone [P3] */
   --tc-gray: var(--tc-ink);
@@ -51,6 +55,8 @@ html:has(body.noodle-sand) {
   --tc-link: var(--tc-ink);            /* the end-to-end note's link */
   --tc-texture: none;   /* the grain alone over the gradient */
   --tc-title-glow: none;
+  --tc-title: var(--tc-rust);   /* the title + the host's note: the mocha of the calendar heads */
+  --tc-overlay: none;   /* nothing over the page */
 }
 
 /* VOTER INKS (noodle-ink.js: a key's hashed home colour; noodle.css's set is

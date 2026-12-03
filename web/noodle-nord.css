@@ -52,4 +52,6 @@ html:has(body.noodle-nord) {
   /* the ground's texture: an aurora: green, teal and frost bands across the top */
   --tc-texture: radial-gradient(55% 22% at 22% 6%, hsl(var(--tc-weekend) / 0.26), transparent 70%), radial-gradient(65% 20% at 68% 11%, hsl(var(--tc-link) / 0.22), transparent 70%), radial-gradient(45% 18% at 48% 19%, hsl(var(--tc-ink) / 0.16), transparent 70%);
   --tc-title-glow: none;
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-overlay: none;   /* nothing over the page */
 }
