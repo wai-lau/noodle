@@ -48,9 +48,12 @@ def used_codepoints() -> dict[int, str]:
 
 
 # U+2713/U+2717 (check, ballot x) are NOT emoji in Unicode's emoji-data --
-# their heavy cousins U+2714/U+2716 are. Everything else in the symbol blocks
-# that can turn into a colour picture is refused outright.
-_TEXT_DINGBATS = {0x2713, 0x2717}
+# their heavy cousins U+2714/U+2716 are. U+2665 (black heart suit, Dracula's
+# headline, owner 2026-12-03) is text-presentation by default: it turns into
+# a picture only with U+FE0F, which this file refuses, and noodle's font
+# draws it first. Everything else in the symbol blocks that can turn into a
+# colour picture is refused outright.
+_TEXT_DINGBATS = {0x2713, 0x2717, 0x2665}
 
 
 def _emoji(cp: int) -> bool:

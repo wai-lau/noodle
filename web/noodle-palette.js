@@ -40,7 +40,7 @@ var NDP_BRAND = {
   'noodle-sand': 'Find a time.',
   'noodle-dark': 'Find a time<span class="nd-caret" aria-hidden="true"></span>',
   'noodle-gruvbox': 'find a <u>time</u>',
-  'noodle-dracula': 'Find a time &lt;3',
+  'noodle-dracula': 'Find a time \u2665',
   'noodle-nord': '<b>Find a time.</b>',
   'noodle-carbon': '<b>Find</b> a time',
   'noodle-tokyo-night': '<i>Find a time</i>',
