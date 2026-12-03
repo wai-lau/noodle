@@ -439,6 +439,11 @@ body.noodle-tc {
 }
 
 .noodle-tc .nd-another a {
+  /* [P5] a 44px target (UI audit 2026-12-03: 38px) */
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
   font-size: var(--tc-fs-small);
   color: hsl(var(--tc-ink));
   border-color: hsl(var(--tc-ink));
@@ -479,6 +484,11 @@ body.noodle-tc {
    (picked), the outline (offered), the strike (past). Specificity matches
    the shared .nd-grid.host .nd-d:not(...) .nd-n rule; loaded later, it wins. */
 .noodle-tc .nd-cal-wrap .nd-grid .nd-d .nd-n { font-weight: var(--fw-bold); }
+
+/* a HOST's not-yet-offered day: faint so it does not read as offered, but
+   not 0.45 (the shared sheet's), which measured 2.2:1 on coffee's cells (UI
+   audit 2026-12-03); 0.7 holds every palette over 3:1 for this large text */
+.noodle-tc .nd-cal-wrap .nd-grid.host .nd-d:not(.mid, .nit, .out) .nd-n { color: hsl(var(--tc-ink) / 0.7); }
 
 /* BIGGER day numbers (owner, 2026-10-23), set tight so the cell's pips still fit */
 .noodle-tc .nd-cal-wrap .nd-grid .nd-n { font-size: var(--fs-xl); line-height: var(--lh-none); }
@@ -597,7 +607,16 @@ body.noodle-tc {
   padding: 0;
   list-style: none;
 }
-.noodle-tc .nd-tc-legend li { display: flex; align-items: center; gap: var(--space-2); overflow-wrap: anywhere; }
+
+/* the names in the palette's plain text colour, not the ink: a dark palette's
+   ink is its accent, 3.7-3.9:1 on the card (UI audit 2026-12-03) */
+.noodle-tc .nd-tc-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+  color: hsl(var(--tc-label));
+}
 
 .noodle-tc .nd-tc-legend i {
   flex: none;
@@ -795,3 +814,20 @@ body.noodle-tc {
 @media (prefers-reduced-motion: reduce) {
   .noodle-tc .nd-brand .nd-caret { animation: none; }
 }
+
+/* the owner chart's top value ("5"): the shared gray at 0.45 measured
+   1.6-3.1:1 across the palettes, the ink at 0.7 still 3.8-4.3:1 (UI audit
+   2026-12-03): full ink */
+.noodle-tc .nd-bar-cap { color: hsl(var(--tc-ink)); }
+
+/* [P5] the text-only "Report a problem" link was a 22px target (UI audit
+   2026-12-03): padded to 46px, the padding taken back out of the layout */
+.noodle-tc .nd-another.nd-feedback a {
+  padding-block: var(--space-4);
+  margin-block: calc(-1 * var(--space-4));
+}
+
+/* [P5] the inline "end-to-end encrypted" links were 17-21px targets (UI audit
+   2026-12-03): vertical padding on an inline box widens the hit area and
+   moves nothing */
+.noodle-tc .nd-create-note a, .noodle-tc .nd-ask-note a { padding-block: var(--space-4); }

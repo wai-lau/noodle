@@ -8,8 +8,12 @@
   width: fit-content;
   margin: var(--space-6) auto calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   line-height: var(--lh-none);
+
+  /* [P5] a 46px target round the 40px mark (UI audit 2026-12-03: 40px);
+     the mask paints the content box only, so the mark keeps its size */
+  padding: var(--space-1);
   background: hsl(var(--tc-ink));
-  mask: url('/favicon.png') center / contain no-repeat;
+  mask: url('/favicon.png') center / contain no-repeat content-box;
 }
 
 /* the link is drawn in the palette's ink (owner rule, 2026-12-02 (wording removed)): the favicon is one flat silhouette, so it
@@ -26,12 +30,12 @@
    kinda intersects with the bar chart"). */
 .page-scroll:has(#noodle-admin) #noodle-admin {
   /* the link's height, its bottom margin, one more margin of air */
-  padding-bottom: calc(var(--space-7) * 2 + var(--space-6) * 2 + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--space-7) * 2 + var(--space-1) * 2 + var(--space-6) * 2 + env(safe-area-inset-bottom, 0px));
 }
 
 .page-scroll:has(#noodle-admin) .nd-home {
   position: relative;
-  margin-top: calc(-1 * (var(--space-7) * 2 + var(--space-6) + env(safe-area-inset-bottom, 0px)));
+  margin-top: calc(-1 * (var(--space-7) * 2 + var(--space-1) * 2 + var(--space-6) + env(safe-area-inset-bottom, 0px)));
 
   /* above #noodle-admin (a raised .doc-card), whose box it sits over and
      which otherwise swallowed the tap (owner, 2026-11-11) */

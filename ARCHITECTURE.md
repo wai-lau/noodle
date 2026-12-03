@@ -131,6 +131,15 @@ light palette). **`--tc-overlay`** is a static, plain-alpha layer over the whole
 page (`body.noodle-tc::after`), `none` except dark's CRT: scanlines, a phosphor
 bloom, dark corners; no blend mode, no backdrop-filter.
 
+**UI audit, every palette, 2026-12-03** (WebKit, 430 and 382 wide; start page,
+host and guest through name, pick and save; contrast measured against the
+painted pixels): fixed the pip legend's names (now `--tc-label`, the ink was
+3.7:1 on dark cards), a host's not-yet-offered day numbers (ink 0.7, not the
+shared 0.45: 2.2:1 on coffee), the chart's top value (full ink), Carbon's
+errors (Red 70) and Gruvbox's today (purple; the yellow was 2.6:1 on a picked
+day), and every footer/home/e2e link to a 44px target. Left: the host's crop
+handles are 22px tall (drag targets, wide).
+
 **The start page's headline speaks each palette's voice** (owner, 2026-12-03:
 varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
 `noodle-palette.js` `NDP_BRAND`, set on every palette step and at
