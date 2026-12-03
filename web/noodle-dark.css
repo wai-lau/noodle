@@ -66,5 +66,14 @@ html:has(body.noodle-dark) {
   --tc-label: var(--tc-cream);
   --tc-link: var(--cyan-hsl);   /* chrome.css's link blue */
   --tc-texture: none;   /* the grain alone over the gradient */
-  --tc-title-glow: none;
+  --tc-title-glow: 0 0 12px hsl(var(--tc-ink) / 0.45);   /* phosphor (owner, 2026-12-03: CRT fx) */
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+
+  /* the CRT over the whole page (owner, 2026-12-03: "CRT fx in matrix one"):
+     black scanlines with a faint phosphor row between, a green bloom in the
+     middle, the tube's dark corners. Static, plain alpha (noodle-tc.css). */
+  --tc-overlay:
+    repeating-linear-gradient(0deg, hsl(var(--tc-sand) / 0.45) 0 1px, hsl(var(--tc-ink) / 0.045) 1px 2px),
+    radial-gradient(circle at 50% 45%, hsl(var(--tc-ink) / 0.06), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, hsl(var(--tc-sand) / 0.45) 100%);
 }

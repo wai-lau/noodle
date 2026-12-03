@@ -123,6 +123,13 @@ On the start page it sits in a band the card keeps clear at its foot (pulled up
 by a negative margin, not pinned absolute: a short screen ran the owner's chart
 under it, 2026-12-03).
 
+**Sand is coffee** (owner, 2026-12-03): crema-to-caramel ground, espresso ink,
+milk buttons, mocha calendar heads. **`--tc-title`** colours the title and the
+host's note (cream on the dark palettes, the mocha on sand, which is nearly a
+light palette). **`--tc-overlay`** is a static, plain-alpha layer over the whole
+page (`body.noodle-tc::after`), `none` except dark's CRT: scanlines, a phosphor
+bloom, dark corners; no blend mode, no backdrop-filter.
+
 **The start page's headline speaks each palette's voice** (owner, 2026-12-03:
 varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
 `noodle-palette.js` `NDP_BRAND`, set on every palette step and at

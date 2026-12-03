@@ -52,4 +52,6 @@ html:has(body.noodle-dracula) {
   /* the ground's texture: a pink haze from the top, a purple bloom low right */
   --tc-texture: radial-gradient(100% 50% at 50% 0%, hsl(var(--tc-ink) / 0.22), transparent 70%), radial-gradient(70% 40% at 100% 100%, hsl(var(--tc-weekend) / 0.16), transparent 70%);
   --tc-title-glow: 0 0 12px hsl(var(--tc-ink) / 0.45);
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-overlay: none;   /* nothing over the page */
 }

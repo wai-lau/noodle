@@ -179,6 +179,19 @@ body.noodle-tc::before {
     linear-gradient(180deg, hsl(var(--tc-sand)) 0%, hsl(var(--tc-amber)) 55%, hsl(var(--tc-clay)) 100%);
 }
 
+/* a palette's screen OVER everything (--tc-overlay, none but dark's CRT:
+   owner, 2026-12-03 "CRT fx in matrix one"). Plain alpha, static: no blend
+   mode, no backdrop-filter, either of which re-reads the whole screen every
+   frame under the blinking caret (exec-fn ARCHITECTURE §10). */
+body.noodle-tc::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  pointer-events: none;
+  background: var(--tc-overlay);
+}
+
 
 body.noodle-tc {
   /* [P1] type sizes: 18px body (and every field, past iOS's 16px zoom-on-focus
@@ -240,7 +253,7 @@ body.noodle-tc {
   overflow-wrap: anywhere;
   margin: 0 0 var(--space-2);
   padding: var(--space-3) var(--space-4);
-  color: hsl(var(--tc-cream));   /* white (owner, 2026-10-26) */
+  color: hsl(var(--tc-title));   /* the palette's: cream on a dark ground, the calendar-head brown on sand (owner, 2026-12-03) */
   border: 1px solid hsl(var(--tc-ink));
   border-radius: var(--radius-2);
 }
@@ -260,7 +273,7 @@ body.noodle-tc {
 .noodle-tc .nd-title.untitled:not(:focus)::after {
   content: 'Add a title';
   font-size: clamp(2rem, 9vw, 3.25rem);
-  color: hsl(var(--tc-cream) / 0.45);
+  color: hsl(var(--tc-title) / 0.45);
 }
 
 .noodle-tc .nd-subnote, .noodle-tc .nd-pick-note, .noodle-tc .nd-ask-label, .noodle-tc .nd-share-label {
@@ -274,8 +287,8 @@ body.noodle-tc {
   color: hsl(var(--tc-ink));
 }
 .noodle-tc .nd-ask-label, .noodle-tc .nd-share-label { color: hsl(var(--tc-label)); }
-.noodle-tc .nd-subnote { margin-top: var(--space-2); color: hsl(var(--tc-cream)); }
-.noodle-tc .nd-subnote.editable:empty::before { content: 'Add a description'; color: hsl(var(--tc-cream) / 0.45); }
+.noodle-tc .nd-subnote { margin-top: var(--space-2); color: hsl(var(--tc-title)); }
+.noodle-tc .nd-subnote.editable:empty::before { content: 'Add a description'; color: hsl(var(--tc-title) / 0.45); }
 
 /* the HOST's description is a box like the title's, three lines tall: it
    reads as a textarea to type into, and Enter makes a new line in it (owner,
