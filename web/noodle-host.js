@@ -120,7 +120,8 @@ async function ndhSend(path, fields, ts) {
 // needs a newer ts.
 async function ndhCommitSettings(ts) {
   if (NDV.pendingHalves == null && NDV.pendingCrop === undefined && NDV.pendingTitle === undefined &&
-      NDV.pendingNote === undefined && NDV.pendingEvent === undefined) return { ok: true };
+      NDV.pendingNote === undefined && NDV.pendingEvent === undefined &&
+      NDV.pendingPalette === undefined) return { ok: true };
   var c = ndhCrop(), f = { kind: 'settings', halves: ndhHalves(), from: c ? c.from : null, to: c ? c.to : null };
   if (NDV.pendingTitle !== undefined) f.title = NDV.pendingTitle;
   if (NDV.pendingNote !== undefined) f.note = NDV.pendingNote;
@@ -128,14 +129,15 @@ async function ndhCommitSettings(ts) {
     // end-to-end: the WHOLE settings, sealed (the server keeps no copy to merge into)
     var head = await ndeSealHead({ title: f.title !== undefined ? f.title : NDV.poll.title,
       note: f.note !== undefined ? f.note : NDV.poll.note, halves: f.halves, from: f.from, to: f.to,
-      event: NDV.pendingEvent !== undefined ? NDV.pendingEvent : NDV.poll.event });   // noodle-event.js
+      event: NDV.pendingEvent !== undefined ? NDV.pendingEvent : NDV.poll.event,   // noodle-event.js
+      palette: NDV.pendingPalette !== undefined ? NDV.pendingPalette : NDV.poll.palette });
     if (head.error) return { ok: false, data: { error: head.error } };
     f = { kind: 'e2e-head', ct: head.ct };
   }
   var res = await ndhSend('/settings', f, ts);
   if (res.ok) {
     NDV.pendingHalves = null; NDV.pendingCrop = undefined; NDV.pendingTitle = undefined; NDV.pendingNote = undefined;
-    NDV.pendingEvent = undefined;
+    NDV.pendingEvent = undefined; NDV.pendingPalette = undefined;
     res.sent = true;
   }
   return res;
@@ -235,3 +237,13 @@ async function ndhRemove(e) {
   window.ndhHalves = ndhHalves;
   window.ndhCrop = ndhCrop;
 })();
+
+// The HOST'S PALETTE (owner, 2026-12-03: "save the host theme the host
+// selects"): a chevron step by the host of an end-to-end poll becomes a pending
+// setting, sealed into the head with Commit like the title; every visitor then
+// opens the poll on it (noodle-vote.js). A guest's step stays this browser's.
+window.addEventListener('noodle:palette', function (e) {
+  if (!NDV.e2e || !NDV.poll || !window.ndxIsHost || !window.ndxIsHost()) return;
+  NDV.pendingPalette = e.detail === (NDV.poll.palette || null) ? undefined : e.detail;
+  ndvSaveDraft();   // marks it unsaved, and keeps it over a reload
+});
