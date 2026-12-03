@@ -16,7 +16,7 @@
    (tests/test_noodle_skins.py). Picked = Blue 60 at 0.22 over the ground.
    CONTRAST, WCAG, measured 2026-12-03: ink on the ground 14.8-16.5:1, on
    white 18.1:1, on a picked day 12.1:1; white on Blue 60 5.0:1; Blue 60
-   (titles) on the ground 4.4-4.5:1; errors 4.5:1; today 4.6:1. */
+   (titles) on the ground 4.4-4.5:1; errors 7.1:1 (Red 70); today 4.6:1. */
 html:has(body.noodle-carbon) {
   --tc-ink: 0 0% 9%;   /* #161616: Gray 100, text-primary */
   --tc-cream: 0 0% 100%;   /* #ffffff: type on the blue */
@@ -34,7 +34,7 @@ html:has(body.noodle-carbon) {
   --tc-gray: 0 0% 44%;   /* #6f6f6f: Gray 60, past / not-offered days */
   --tc-weekend: 178 100% 25%;   /* #007d79: Teal 60 */
   --tc-marigold: 334 69% 48%;   /* #d02670: Magenta 60, today only */
-  --tc-ember: 357 76% 49%;   /* #da1e28: Red 60, errors */
+  --tc-ember: 358 73% 37%;   /* #a2191f: Red 70, errors (Red 60 measured 3.6:1 on white, UI audit 2026-12-03) */
 
   /* roles */
   --tc-today: var(--tc-marigold);
