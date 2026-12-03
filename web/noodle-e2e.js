@@ -146,7 +146,10 @@ function ndeHeadOf(h) {
   var title = typeof h.title === 'string' && h.title.trim() ? h.title.slice(0, NDE_TITLE_MAX) : 'title';
   return { title: title, note: typeof h.note === 'string' ? h.note.slice(0, NDE_NOTE_MAX) : '',
     halves: h.halves === true, crop: ok(h.from) && ok(h.to) && h.from <= h.to ? { from: h.from, to: h.to } : null,
-    event: ndeSlots(h.event, NDE_EVENT_MAX) };
+    event: ndeSlots(h.event, NDE_EVENT_MAX),
+    // the host's palette (owner, 2026-12-03); a name this page lacks is ignored
+    palette: typeof h.palette === 'string' && Object.prototype.hasOwnProperty.call(ndpList(), h.palette)
+      ? h.palette : null };
 }
 
 // The settings the host is committing, sealed whole -> {ct} or {error}.
@@ -159,7 +162,8 @@ async function ndeSealHead(head) {
   var note = String(head.note || '').trim();
   if (note.length > NDE_NOTE_MAX) return { error: 'note must be at most ' + NDE_NOTE_MAX + ' characters' };
   return { ct: await ndeSeal('head', '', { title: title, note: note, halves: !!head.halves,
-    from: head.from || null, to: head.to || null, event: ndeSlots(head.event, NDE_EVENT_MAX) }) };
+    from: head.from || null, to: head.to || null, event: ndeSlots(head.event, NDE_EVENT_MAX),
+    palette: typeof head.palette === 'string' ? head.palette : null }) };
 }
 
 // ── signatures, checked HERE ────────────────────────────────────────────────
@@ -238,6 +242,7 @@ async function ndeView(raw) {
   }
   return { slug: raw.slug, e2e: true, title: head.title, note: head.note, halves: head.halves, crop: head.crop,
     event: ndeConvert(head.event, head.halves),   // the host's event time, in the split as it is now
+    palette: head.palette,
     voters: voters, host: voters.length ? voters[0].name : null,
     sealed: all.length + (raw.head ? 1 : 0), opened: opened };
 }

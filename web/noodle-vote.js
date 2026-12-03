@@ -247,6 +247,10 @@ async function ndvLoadPoll() {
   // anything that ran meanwhile used to see the raw blobs (no names, no title)
   if (NDV.e2e && poll.e2e) poll = await ndeView(poll);
   NDV.poll = poll;
+  // the host's palette, once per visit: a later chevron step here is this
+  // browser's own, and a refresh must not undo it (noodle-host.js)
+  if (!NDV.paletteShown && poll.palette) ndpUse(poll.palette);
+  NDV.paletteShown = true;
   if (NDV.e2e) ndeShowTexts();
   NDV.seals = await window.NoodleRoster.seals(NDV.poll.voters);
   if (!NDV.blankSeal) NDV.blankSeal = ndvBlankSeal();

@@ -7,7 +7,7 @@ Polls made before then (and the owner's titled API create) stay on the
 plain path (votes.py / host.py / rekey.py), untouched, so their links work.
 
 What is sealed (AES-256-GCM in the browser, web/noodle-e2e.js):
-  head          {title, note, halves, from, to}       -- the host's settings
+  head          {title, note, halves, from, to, event, palette} -- the host's settings
   each voter    {name, slots}                          -- bound to their pub
 What the server still sees and checks: public keys, vote order, timestamps
 and signatures -- so it still enforces who may write what (only the creator
