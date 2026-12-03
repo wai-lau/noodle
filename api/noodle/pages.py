@@ -61,10 +61,10 @@ SKINS = {"/noodle": "noodle-sand", "/noodle-tc": "noodle-sand"}
 PALETTES = {
     "noodle-sand": None,
     "noodle-dark": "#000",
-    "noodle-gruvbox": "#282828",
+    "noodle-gruvbox": "#fbf1c7",   # light since 2026-12-03
     "noodle-dracula": "#282a36",
     "noodle-nord": "#2e3440",
-    "noodle-carbon": "#161616",   # replaced Catppuccin 2026-12-03
+    "noodle-carbon": "#f4f4f4",   # replaced Catppuccin, light, 2026-12-03
     "noodle-tokyo-night": "#1a1b26",
 }
 

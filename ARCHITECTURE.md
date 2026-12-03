@@ -88,9 +88,12 @@ sand (owner: "default theme for both links should be the brown one"); the
 | `/noodle-tc`, `/noodle-tc/<slug>` | `noodle-sand` | `noodle-sand`: taridchange.com's sand-to-clay ground, rust, peach, deep green ink, Libre Baskerville + Almarai |
 
 **More palettes, chevrons only** (owner, 2026-12-02: five themes after popular
-editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-carbon` (IBM Carbon Gray 100;
+editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-carbon` (IBM Carbon;
 it replaced `-catppuccin` 2026-12-03, too close to Dracula's purple),
-`-tokyo-night`, all dark, generated from each scheme's own hex (in the sheet's
+`-tokyo-night`. **Gruvbox and Carbon are LIGHT** since 2026-12-03 (owner:
+"change 2 of the 5 new ones to be light mode themes"): Gruvbox Light and
+Carbon Gray 10, each with sand's light-ground voter inks and the title in
+its calendar heads' colour (orange, IBM blue); the rest are dark. All generated from each scheme's own hex (in the sheet's
 comments, with the measured contrast). Owner's rules, same day:
 - **Eight colours each, as `noodle-dark`**: ground (its slabs are its own
   shades), text, gray, ink, weekend, today, errors, link. Picked days are the
