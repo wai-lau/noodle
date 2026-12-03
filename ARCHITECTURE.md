@@ -128,6 +128,7 @@ varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
 DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
 wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
 one-cell `…` cramps the serif faces). Gruvbox: lowercase, no punctuation (owner).
+Dracula's title face is Pacifico (owner: "more girly and cute"), its text stays Fira.
 "Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
 "keep the create a poll button a fixed size"; the faces set it 156-192px).
 
