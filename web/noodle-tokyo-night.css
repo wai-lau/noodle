@@ -52,4 +52,6 @@ html:has(body.noodle-tokyo-night) {
   /* the ground's texture: scanlines over a magenta city glow at the foot and a blue sky-glow up top */
   --tc-texture: repeating-linear-gradient(0deg, hsl(var(--tc-clay) / 0.6) 0 1px, transparent 1px 3px), radial-gradient(130% 35% at 50% 100%, hsl(var(--tc-weekend) / 0.26), transparent 70%), radial-gradient(90% 30% at 50% 0%, hsl(var(--tc-ink) / 0.16), transparent 70%);
   --tc-title-glow: 0 0 10px hsl(var(--tc-ink) / 0.55), 0 0 22px hsl(var(--tc-weekend) / 0.30);
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-overlay: none;   /* nothing over the page */
 }

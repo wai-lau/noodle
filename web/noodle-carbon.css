@@ -55,4 +55,6 @@ html:has(body.noodle-carbon) {
   --tc-link: 218 100% 74%;   /* #78a9ff: Blue 40, link-primary */
   --tc-texture: none;   /* Carbon is flat: the grain alone over the gradient */
   --tc-title-glow: none;
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-overlay: none;   /* nothing over the page */
 }

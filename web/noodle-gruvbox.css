@@ -52,4 +52,6 @@ html:has(body.noodle-gruvbox) {
   /* the ground's texture: an orange lamp-glow from the top, an aqua floor: 70s den */
   --tc-texture: radial-gradient(130% 55% at 50% 0%, hsl(var(--tc-marigold) / 0.19), transparent 70%), radial-gradient(90% 45% at 50% 100%, hsl(var(--tc-weekend) / 0.11), transparent 70%);
   --tc-title-glow: none;
+  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-overlay: none;   /* nothing over the page */
 }
