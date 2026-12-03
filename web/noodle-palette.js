@@ -32,12 +32,32 @@ function ndpTheme(color) {
   tag.content = color;
 }
 
+// the start page's HEADLINE, said in each palette's own voice (owner,
+// 2026-12-03: punctuation and formatting varied, "keep them on theme"; sand
+// "should end with a period"). Fixed markup, never user text. One line at
+// 4rem on a phone, so the button under it stays put.
+var NDP_BRAND = {
+  'noodle-sand': 'Find a time.',
+  'noodle-dark': '<b>Find</b> a time...',
+  'noodle-gruvbox': 'Find a <u>time</u>‽',
+  'noodle-dracula': 'Find a <i>time</i>',   // Fira is wide: "..." wrapped it
+  'noodle-nord': 'Find a time?',
+  'noodle-catppuccin': 'Find a <b>time</b>!',
+  'noodle-tokyo-night': '<u>Find</u> a <i>time</i>',
+};
+
+function ndpBrand(name) {
+  var h = document.querySelector('.nd-brand');
+  if (h && NDP_BRAND[name] && h.innerHTML !== NDP_BRAND[name]) h.innerHTML = NDP_BRAND[name];
+}
+
 function ndpUse(name) {
   var list = ndpList(), now = ndpCurrent(list);
   if (!Object.prototype.hasOwnProperty.call(list, name) || name === now) return;
   if (now) document.body.classList.remove(now);
   document.body.classList.add(name);
   ndpTheme(list[name]);
+  ndpBrand(name);
 }
 
 function ndpStep(by) {
@@ -53,6 +73,8 @@ function ndpStep(by) {
   var chosen = null;
   try { chosen = localStorage.getItem(NDP_KEY); } catch (e) { /* blocked */ }
   if (chosen) ndpUse(chosen);
+  // the headline is parsed after this script: name it once it exists
+  document.addEventListener('DOMContentLoaded', function () { ndpBrand(ndpCurrent(ndpList())); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.nd-pal');
     if (b) ndpStep(b.classList.contains('prev') ? -1 : 1);
