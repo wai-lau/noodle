@@ -180,7 +180,7 @@ body.noodle-tc::before {
 /* a palette's screen OVER everything (--tc-overlay, none but dark's CRT:
    owner, 2026-12-03 "CRT fx in matrix one"). Plain alpha, static: no blend
    mode, no backdrop-filter, either of which re-reads the whole screen every
-   frame under the blinking caret (exec-fn ARCHITECTURE §10). */
+   frame under the blinking caret (exec-fn ARCHITECTURE, section 10). */
 body.noodle-tc::after {
   content: '';
   position: fixed;

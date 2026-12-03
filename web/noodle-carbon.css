@@ -1,13 +1,11 @@
-/* noodle-carbon -- a PALETTE over the Tarid Change structure (noodle-tc.css),
-   after IBM's Carbon design system, its Gray 100 theme (carbondesignsystem.com).
-   Owner, 2026-12-03: it replaced Catppuccin, whose mauve sat too close to
-   Dracula's purple ("change this theme then? ... maybe a Carbon theme?").
-   Carbon's own hex in each comment; a dark scheme, so voter inks follow
-   noodle-dark.css (noodle.css's inks for a dark ground).
-
-   NEUTRAL BY DESIGN: the ink is Carbon's Gray 30, so it is the one palette
-   with no hue in its buttons and bars; colour comes only from the link
-   (Blue 40), the weekend (Teal 30), today (Yellow 30) and errors (Red 50).
+/* noodle-carbon -- a LIGHT PALETTE over the Tarid Change structure
+   (noodle-tc.css), after IBM's Carbon design system, its Gray 10 theme
+   (carbondesignsystem.com). Owner, 2026-12-03: it replaced Catppuccin, whose
+   mauve sat too close to Dracula's purple ("maybe a Carbon theme?"), then
+   went light ("change 2 of the 5 new ones to be light mode themes" -- this
+   and Gruvbox). Carbon's own hex in each comment; a light ground, so voter
+   inks follow noodle-sand.css (below), and the title wears the calendar
+   heads' blue, as sand's wears its mocha.
 
    EIGHT COLOURS, as many as noodle-dark.css's (owner, 2026-12-02): the
    ground (its slabs are its own shades), the text, gray, the ink, the
@@ -15,46 +13,58 @@
    so no texture.
 
    TOKENS ONLY, the same set and roles as noodle-dark.css
-   (tests/test_noodle_skins.py). Picked = the ink at 0.22 over the ground.
-   CONTRAST, WCAG, measured 2026-12-03: ink on peach 8.9:1, on the
-   ground 10.6-11.0:1, on a picked day 6.4:1; cream on rust
-   10.5:1; errors 5.4:1; today 10.7:1. */
+   (tests/test_noodle_skins.py). Picked = Blue 60 at 0.22 over the ground.
+   CONTRAST, WCAG, measured 2026-12-03: ink on the ground 14.8-16.5:1, on
+   white 18.1:1, on a picked day 12.1:1; white on Blue 60 5.0:1; Blue 60
+   (titles) on the ground 4.4-4.5:1; errors 4.5:1; today 4.6:1. */
 html:has(body.noodle-carbon) {
-  --tc-ink: 0 0% 78%;   /* #c6c6c6: Gray 30 */
-  --tc-cream: 0 0% 96%;   /* #f4f4f4: Gray 10, text-primary */
-  --tc-peach: 0 0% 15%;   /* #262626: Gray 90, layer-01: buttons, fields, cards */
-  --tc-picked: 0 0% 24%;   /* #c6c6c6 at 0.22 over #161616 */
-  --tc-rust: 0 0% 22%;   /* #393939: Gray 80, layer-02: calendar heads, week column */
+  --tc-ink: 0 0% 9%;   /* #161616: Gray 100, text-primary */
+  --tc-cream: 0 0% 100%;   /* #ffffff: type on the blue */
+  --tc-peach: 0 0% 100%;   /* #ffffff: layer-01, buttons, fields, cards */
+  --tc-picked: 219 75% 86%;   /* #0f62fe at 0.22 over #f4f4f4 */
+  --tc-rust: 219 99% 53%;   /* #0f62fe: Blue 60, calendar heads, week column, titles */
 
   /* the ground, top to foot */
-  --tc-sand: 0 0% 9%;   /* #161616: Gray 100, background */
-  --tc-amber: 0 0% 8%;   /* #141414 */
-  --tc-clay: 0 0% 7%;   /* #121212 */
-  --tc-ground-foot: 0 0% 7%;
+  --tc-sand: 0 0% 96%;   /* #f4f4f4: Gray 10, background */
+  --tc-amber: 0 0% 94%;   /* #f0f0f0 */
+  --tc-clay: 0 0% 91%;   /* #e8e8e8: layer-02 */
+  --tc-ground-foot: 0 0% 91%;
 
   /* noodle's accents */
   --tc-gray: 0 0% 44%;   /* #6f6f6f: Gray 60, past / not-offered days */
-  --tc-weekend: 179 69% 55%;   /* #3ddbd9: Teal 30 */
-  --tc-marigold: 47 88% 53%;   /* #f1c21b: Yellow 30, today only */
-  --tc-ember: 357 95% 64%;   /* #fa4d56: Red 50, errors */
+  --tc-weekend: 178 100% 25%;   /* #007d79: Teal 60 */
+  --tc-marigold: 334 69% 48%;   /* #d02670: Magenta 60, today only */
+  --tc-ember: 357 76% 49%;   /* #da1e28: Red 60, errors */
 
   /* roles */
   --tc-today: var(--tc-marigold);
   --tc-reason: var(--tc-ember);
-  --tc-alarm: var(--tc-ember);
-  --tc-alarm-ground: var(--tc-sand);
-  --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
-  --tc-shade: grayscale(1) brightness(0.55);
+  --tc-alarm: var(--tc-cream);
+  --tc-alarm-ground: var(--tc-rust);
+  --tc-num-shadow: none;
+  --tc-shade: brightness(0.8);
 
   /* faces: IBM Plex Sans, Carbon's own face, title too; no italics */
   --tc-serif: 'Noodle Glyphs', 'TC Plex Sans', var(--tc-mono);
   --tc-sans: 'Noodle Glyphs', 'TC Plex Sans', var(--tc-mono);
   --tc-title-face: var(--tc-serif);   /* the title wears the palette's own face (owner, 2026-12-03) */
   --tc-em: normal;
-  --tc-label: var(--tc-cream);
-  --tc-link: 218 100% 74%;   /* #78a9ff: Blue 40, link-primary */
+  --tc-label: var(--tc-ink);
+  --tc-link: 220 100% 40%;   /* #0043ce: Blue 70, link-primary on light */
   --tc-texture: none;   /* Carbon is flat: the grain alone over the gradient */
   --tc-title-glow: none;
-  --tc-title: var(--tc-cream);   /* the title + the host's note: the text colour */
+  --tc-title: var(--tc-rust);   /* the title + the host's note: the calendar heads' blue */
   --tc-overlay: none;   /* nothing over the page */
+}
+
+/* VOTER INKS: a light ground, so noodle-sand.css's dark, saturated set */
+body.noodle.noodle-carbon {
+  --nd-ink-0: 140 60% 25%;    /* green */
+  --nd-ink-1: 222 65% 38%;    /* blue */
+  --nd-ink-2: 6 70% 40%;      /* brick */
+  --nd-ink-3: 280 50% 35%;    /* purple */
+  --nd-ink-4: 185 80% 22%;    /* teal */
+  --nd-ink-5: 40 90% 28%;     /* ochre */
+  --nd-ink-6: 330 65% 40%;    /* magenta */
+  --nd-ink-7: 210 20% 28%;    /* slate */
 }
