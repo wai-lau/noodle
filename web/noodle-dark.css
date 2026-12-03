@@ -61,7 +61,7 @@ html:has(body.noodle-dark) {
   /* owner rule, 2026-11-16 (wording removed) / "main title should use the same font as
      brown noodle" (sand's Baskerville) / "share this link and describe avail
      titles should be in white" / "Link should be blue" */
-  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-title-face: var(--tc-serif);   /* the title wears the palette's own face (owner, 2026-12-03) */
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: var(--cyan-hsl);   /* chrome.css's link blue */

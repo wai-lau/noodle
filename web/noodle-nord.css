@@ -40,11 +40,11 @@ html:has(body.noodle-nord) {
   --tc-num-shadow: 0 0 3px hsl(var(--tc-sand) / 1), 0 0 6px hsl(var(--tc-sand) / 1);
   --tc-shade: grayscale(1) brightness(0.55);
 
-  /* faces: Rubik: the face of nordtheme.com, clean and round; the title stays
-     Baskerville on every palette (owner, 2026-12-02), no italics */
+  /* faces: Rubik: the face of nordtheme.com, clean and round; the title wears it
+     too (owner, 2026-12-03; it stayed Baskerville from 12-02), no italics */
   --tc-serif: 'Noodle Glyphs', 'TC Rubik', var(--tc-mono);
   --tc-sans: 'Noodle Glyphs', 'TC Rubik', var(--tc-mono);
-  --tc-title-face: 'Noodle Glyphs', 'TC Baskerville', georgia, serif;
+  --tc-title-face: var(--tc-serif);   /* the title wears the palette's own face (owner, 2026-12-03) */
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: 179 25% 65%;   /* #8fbcbb */

@@ -50,7 +50,7 @@
   font-display: swap;
 }
 
-/* the editor-scheme palettes' text faces (owner rule, 2026-12-02 (wording removed); the title stays Baskerville on every one).
+/* the editor-scheme palettes' text faces (owner rule, 2026-12-02 (wording removed); since 2026-12-03 the title wears it too).
    Latin subsets from fontsource, OFL (fonts/OFL-NOTICE.txt); a face is only
    fetched when a palette uses it. */
 @font-face {
