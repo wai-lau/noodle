@@ -14,8 +14,8 @@
    (tests/test_noodle_skins.py). Picked = the green at 0.22 over the ground.
    CONTRAST, WCAG, measured 2026-12-03: ink on the ground 8.5-10.2:1, on
    peach 8.5:1, on a picked day 7.8:1; cream on the orange 5.4:1; the orange
-   (titles) on the ground 4.9-5.4:1; errors 7.6:1; today 3.3:1 (a marker,
-   not text). */
+   (titles) on the ground 4.9-5.4:1; errors 7.6:1; today 5.9:1, 4.6:1 on a
+   picked day. */
 html:has(body.noodle-gruvbox) {
   --tc-ink: 20 5% 22%;   /* #3c3836: fg1, all type */
   --tc-cream: 48 87% 88%;   /* #fbf1c7: bg0, type on the orange */
@@ -32,7 +32,7 @@ html:has(body.noodle-gruvbox) {
   /* noodle's accents */
   --tc-gray: 28 11% 44%;   /* #7c6f64: past / not-offered days */
   --tc-weekend: 143 30% 37%;   /* #427b58: aqua */
-  --tc-marigold: 37 80% 39%;   /* #b57614: yellow, today only */
+  --tc-marigold: 322 39% 40%;   /* #8f3f71: purple, today only (the yellow #b57614 measured 2.6:1 on a picked day, UI audit 2026-12-03) */
   --tc-ember: 358 100% 31%;   /* #9d0006: red, errors */
 
   /* roles */
@@ -51,7 +51,7 @@ html:has(body.noodle-gruvbox) {
   --tc-label: var(--tc-ink);
   --tc-link: 190 89% 25%;   /* #076678: blue */
 
-  /* the ground's texture: a yellow lamp-glow from the top, an aqua floor: 70s den */
+  /* the ground's texture: a purple lamp-glow from the top, an aqua floor: 70s den */
   --tc-texture: radial-gradient(130% 55% at 50% 0%, hsl(var(--tc-marigold) / 0.19), transparent 70%), radial-gradient(90% 45% at 50% 100%, hsl(var(--tc-weekend) / 0.11), transparent 70%);
   --tc-title-glow: none;
   --tc-title: var(--tc-rust);   /* the title + the host's note: the calendar heads' orange */
