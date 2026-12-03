@@ -51,7 +51,7 @@
 }
 
 /* the editor-scheme palettes' text faces (owner, 2026-12-02: "choose
-   appropriate font for each"; the title stays Baskerville on every one).
+   appropriate font for each"; since 2026-12-03 the title wears it too).
    Latin subsets from fontsource, OFL (fonts/OFL-NOTICE.txt); a face is only
    fetched when a palette uses it. */
 @font-face {
