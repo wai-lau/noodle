@@ -20,16 +20,22 @@
 .nd-home img { display: block; width: calc(var(--space-7) * 2); height: calc(var(--space-7) * 2); opacity: 0; }
 
 /* the /noodle start page fills the screen (#noodle-admin, min-height 100dvh,
-   title centred), so an in-flow link would sit below the fold: there it is
-   pinned to the screen's foot instead, leaving the title dead centre. */
-.page-scroll:has(#noodle-admin) .nd-home {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  margin: 0 0 calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
+   title centred), so a plain in-flow link would sit below the fold. The card
+   keeps a band clear at its foot and the link is pulled up into it: at the
+   screen's foot while the page fits, after the last thing on it when it does
+   not. It was pinned absolute to the screen's foot until 2026-12-03, where a
+   short screen ran the owner's polls-per-day chart under it (owner: "the logo
+   kinda intersects with the bar chart"). */
+.page-scroll:has(#noodle-admin) #noodle-admin {
+  /* the link's height, its bottom margin, one more margin of air */
+  padding-bottom: calc(var(--space-7) * 2 + var(--space-6) * 2 + env(safe-area-inset-bottom, 0px));
+}
 
-  /* above #noodle-admin (a raised .doc-card), which spans the whole screen
-     and otherwise swallowed the tap (owner, 2026-11-11) */
+.page-scroll:has(#noodle-admin) .nd-home {
+  position: relative;
+  margin-top: calc(-1 * (var(--space-7) * 2 + var(--space-6) + env(safe-area-inset-bottom, 0px)));
+
+  /* above #noodle-admin (a raised .doc-card), whose box it sits over and
+     which otherwise swallowed the tap (owner, 2026-11-11) */
   z-index: var(--z-raised);
 }

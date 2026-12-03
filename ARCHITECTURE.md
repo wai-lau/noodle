@@ -118,6 +118,18 @@ the wording test exempts that one string from its no-"noodle" rule.
 **The home favicon is drawn in the palette's ink** (`noodle-home.css`, owner
 2026-12-02), at 40px: the favicon is one flat silhouette, so it is the link's
 CSS `mask` over an ink background; the `img` stays, invisible, for box and alt.
+On the start page it sits in a band the card keeps clear at its foot (pulled up
+by a negative margin, not pinned absolute: a short screen ran the owner's chart
+under it, 2026-12-03).
+
+**The start page's headline speaks each palette's voice** (owner, 2026-12-03:
+varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
+`noodle-palette.js` `NDP_BRAND`, set on every palette step and at
+DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
+wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
+one-cell `…` cramps the serif faces), the interrobang is in the glyph font.
+"Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
+"keep the create a poll button a fixed size"; the faces set it 156-192px).
 
 - **Why two bases and not a redirect**: the page builds every link from its
   base (`data-base`: `noodle-admin.js` post-create redirect, `noodle-e2e.js`
