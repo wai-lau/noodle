@@ -11,13 +11,13 @@
    TOKENS ONLY, the same set and roles as noodle-dark.css
    (tests/test_noodle_skins.py). Picked = the accent at 0.22 over the ground.
    CONTRAST, WCAG, measured 2026-12-02: ink on peach 4.9:1, on the
-   ground 5.9-6.5:1, on a picked day 3.9:1; cream on rust
+   ground 6.0-6.6:1, on a picked day 4.0:1 (pink ink, re-measured 2026-12-03); cream on rust
    16.3:1; errors 4.5:1; today 8.4:1. */
 html:has(body.noodle-dracula) {
-  --tc-ink: 265 89% 78%;   /* #bd93f9 */
+  --tc-ink: 326 100% 74%;   /* #ff79c6: pink, so it parts from Catppuccin's mauve (owner, 2026-12-03: "the two purple themes are too similar") */
   --tc-cream: 60 30% 96%;   /* #f8f8f2 */
   --tc-peach: 230 15% 24%;   /* #343746: buttons, fields, cards */
-  --tc-picked: 255 20% 32%;   /* #bd93f9 at 0.22 over #282a36 */
+  --tc-picked: 303 19% 29%;   /* #ff79c6 at 0.22 over #282a36 */
   --tc-rust: 232 14% 11%;   /* #191a21: calendar heads, week column */
 
   /* the ground, top to foot */
@@ -28,7 +28,7 @@ html:has(body.noodle-dracula) {
 
   /* noodle's accents */
   --tc-gray: 225 27% 51%;   /* #6272a4: past / not-offered days */
-  --tc-weekend: 326 100% 74%;   /* #ff79c6 */
+  --tc-weekend: 265 89% 78%;   /* #bd93f9: the purple, traded with the ink */
   --tc-marigold: 31 100% 71%;   /* #ffb86c: today only */
   --tc-ember: 0 100% 67%;   /* #ff5555: errors */
 
@@ -49,7 +49,7 @@ html:has(body.noodle-dracula) {
   --tc-label: var(--tc-cream);
   --tc-link: 191 97% 77%;   /* #8be9fd */
 
-  /* the ground's texture: a purple haze from the top, a pink bloom low right */
+  /* the ground's texture: a pink haze from the top, a purple bloom low right */
   --tc-texture: radial-gradient(100% 50% at 50% 0%, hsl(var(--tc-ink) / 0.22), transparent 70%), radial-gradient(70% 40% at 100% 100%, hsl(var(--tc-weekend) / 0.16), transparent 70%);
   --tc-title-glow: 0 0 12px hsl(var(--tc-ink) / 0.45);
 }
