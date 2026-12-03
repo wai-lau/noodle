@@ -45,6 +45,8 @@ function ndpStep(by) {
   var next = names[(names.indexOf(ndpCurrent(list)) + by + names.length) % names.length];
   ndpUse(next);
   try { localStorage.setItem(NDP_KEY, next); } catch (e) { /* blocked: this visit only */ }
+  // a host on their own poll saves this as the poll's palette (noodle-host.js)
+  window.dispatchEvent(new CustomEvent('noodle:palette', { detail: next }));
 }
 
 (function () {

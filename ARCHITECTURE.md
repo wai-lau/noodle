@@ -93,7 +93,9 @@ comments, with the measured contrast). Owner's rules, same day:
   shades), text, gray, ink, weekend, today, errors, link. Picked days are the
   ink at 0.22 over the ground; textures and glows are built from the palette's
   own tokens (`hsl(var(--tc-ink) / a)`), so they cannot add a ninth.
-- **A different text face per palette, the title always Baskerville**: sand
+- **A different text face per palette, the title in it too** (owner,
+  2026-12-03; it was Baskerville on every palette from 12-02; sand's face for
+  the title IS Baskerville, so the Tarid Change look keeps it): sand
   Almarai, dark Iosevka, Gruvbox IBM Plex Mono, Dracula Fira Code, Nord Rubik,
   Catppuccin Nunito, Tokyo Night Exo 2 (`@font-face` in `noodle-tc.css`,
   latin woff2 from fontsource, OFL: `web/fonts/OFL-NOTICE.txt`; a face loads
@@ -147,6 +149,14 @@ CSS `mask` over an ink background; the `img` stays, invisible, for box and alt.
   `localStorage noodle.palette` (this browser only: never a cookie, never
   sent; one choice for both bases) by swapping the body class, and sets or
   drops the `theme-color` tag to the palette's (dark `#000`; sand none, below).
+  **The host's palette** (owner rule, 2026-12-03 (wording removed)): on an end-to-end poll a chevron step by the HOST (`ndxIsHost`)
+  is a pending setting, `NDV.pendingPalette`, sealed into the head's
+  `palette` with Commit like the title (`noodle-host.js`, kept in the draft
+  over a reload). Every visit then opens the poll on it, ONCE per visit
+  (`NDV.paletteShown`, `noodle-vote.js`), over this browser's choice; a
+  guest's step stays theirs and marks nothing unsaved. Plain (pre-e2e) polls
+  carry none: `host.settings` signs a fixed field set. The step is announced
+  as `noodle:palette` on `window`. `tests/test_noodle_browser_palette.py`.
   **A new palette = a tokens-only sheet + a PALETTES entry.**
 - **Drift tests**: `tests/test_noodle_skins.py` -- a palette sets only custom
   properties, under its own class; each declares exactly the tokens the

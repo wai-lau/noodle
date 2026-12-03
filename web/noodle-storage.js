@@ -75,7 +75,8 @@ function ndvSaveDraft() {
   try {
     localStorage.setItem(k, JSON.stringify({ slots: Array.from(NDV.cal.getSel()).sort(),
       title: NDV.pendingTitle, note: NDV.pendingNote,   // a host's unsaved title / note (noodle-host.js)
-      event: NDV.pendingEvent }));   // ... and event time (noodle-event.js)
+      event: NDV.pendingEvent,   // ... and event time (noodle-event.js)
+      palette: NDV.pendingPalette }));   // ... and palette (noodle-host.js)
     NDV.hasDraft = true;
   } catch (e) { /* storage blocked: nothing is remembered */ }
   ndvSyncSubmit();
@@ -100,6 +101,10 @@ function ndvRestoreDraft() {
     if (Array.isArray(d.event) && host && NDV.e2e) {
       NDV.pendingEvent = ndeSlots(d.event, NDE_EVENT_MAX);
       if (window.ndevShow) window.ndevShow();
+    }
+    if (typeof d.palette === 'string' && host && NDV.e2e) {
+      NDV.pendingPalette = d.palette;
+      ndpUse(d.palette);
     }
     // an EMPTY list is not a draft, and would hide the voter's stored vote
     if (!(Array.isArray(d.slots) && d.slots.length)) return;

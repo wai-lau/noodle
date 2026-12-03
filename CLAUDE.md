@@ -59,7 +59,9 @@ waits for DOMContentLoaded too, or asks lazily (`noodle-share.js`). Pinned by
 `noodle-tc-legend.js`) and every TOKENS-ONLY palette sheet (`pages.PALETTES`:
 `noodle-sand.css`, `noodle-dark.css` + five editor-scheme sheets, 2026-12-02); they differ ONLY by the palette they
 open on (both sand since 2026-12-02). Chevrons beside Create a poll and the poll title switch
-it, kept in this browser only (`noodle-palette.js`, localStorage). A new colour
+it, kept in this browser (`noodle-palette.js`, localStorage); a HOST's step on an
+end-to-end poll is sealed into the head and every visitor opens on it
+(ARCHITECTURE §Front ends). A new colour
 role in the structure is a new `--tc-*` token in BOTH palettes;
 `tests/test_noodle_skins.py` + `test_noodle_browser_tc.py` fail on any drift.
 A new user-facing string in the shared JS needs a line in the wording table;
