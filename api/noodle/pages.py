@@ -64,7 +64,7 @@ PALETTES = {
     "noodle-gruvbox": "#282828",
     "noodle-dracula": "#282a36",
     "noodle-nord": "#2e3440",
-    "noodle-catppuccin": "#1e1e2e",
+    "noodle-carbon": "#161616",   # replaced Catppuccin 2026-12-03
     "noodle-tokyo-night": "#1a1b26",
 }
 
