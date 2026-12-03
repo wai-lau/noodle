@@ -125,7 +125,7 @@ varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
 `noodle-palette.js` `NDP_BRAND`, set on every palette step and at
 DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
 wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
-one-cell `…` cramps the serif faces), the interrobang is in the glyph font.
+one-cell `…` cramps the serif faces). Gruvbox: lowercase, no punctuation (owner).
 "Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
 "keep the create a poll button a fixed size"; the faces set it 156-192px).
 
