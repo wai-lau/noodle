@@ -39,7 +39,7 @@ function ndpTheme(color) {
 var NDP_BRAND = {
   'noodle-sand': 'Find a time.',
   'noodle-dark': '<b>Find</b> a time...',
-  'noodle-gruvbox': 'Find a <u>time</u>‽',
+  'noodle-gruvbox': 'find a <u>time</u>',
   'noodle-dracula': 'Find a <i>time</i>',   // Fira is wide: "..." wrapped it
   'noodle-nord': 'Find a time?',
   'noodle-catppuccin': 'Find a <b>time</b>!',
