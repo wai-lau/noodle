@@ -14,7 +14,7 @@
    ground 6.0-6.6:1, on a picked day 4.0:1 (pink ink, re-measured 2026-12-03); cream on rust
    16.3:1; errors 4.5:1; today 8.4:1. */
 html:has(body.noodle-dracula) {
-  --tc-ink: 326 100% 74%;   /* #ff79c6: pink, so it parts from Catppuccin's mauve (owner rule, 2026-12-03 (wording removed)) */
+  --tc-ink: 326 100% 74%;   /* #ff79c6: pink, so it parts from Catppuccin's mauve (since replaced by Carbon) (owner rule, 2026-12-03 (wording removed)) */
   --tc-cream: 60 30% 96%;   /* #f8f8f2 */
   --tc-peach: 230 15% 24%;   /* #343746: buttons, fields, cards */
   --tc-picked: 303 19% 29%;   /* #ff79c6 at 0.22 over #282a36 */

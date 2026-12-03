@@ -42,8 +42,8 @@ var NDP_BRAND = {
   'noodle-gruvbox': 'find a <u>time</u>',
   'noodle-dracula': 'Find a time &lt;3',
   'noodle-nord': '<b>Find a time.</b>',
-  'noodle-catppuccin': 'Find a <b>time</b>!',
-  'noodle-tokyo-night': '<u>Find</u> a <i>time</i>',
+  'noodle-carbon': '<b>Find</b> a time',
+  'noodle-tokyo-night': '<i>Find a time</i>',
 };
 
 function ndpBrand(name) {

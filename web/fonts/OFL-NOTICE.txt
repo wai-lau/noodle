@@ -7,6 +7,6 @@ from the fontsource builds (https://fontsource.org):
   tc-ibm-plex-mono-*       IBM Plex Mono       (c) IBM Corp.
   tc-fira-code-*           Fira Code           (c) The Fira Code Project Authors
   tc-rubik-*               Rubik               (c) The Rubik Project Authors
-  tc-nunito-*              Nunito              (c) The Nunito Project Authors
+  tc-ibm-plex-sans-*       IBM Plex Sans       (c) IBM Corp.
   tc-exo-2-*               Exo 2               (c) The Exo 2 Project Authors
   tc-mali-*                Mali                (c) The Mali Project Authors
