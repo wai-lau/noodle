@@ -38,7 +38,7 @@ function ndpTheme(color) {
 // 4rem on a phone, so the button under it stays put.
 var NDP_BRAND = {
   'noodle-sand': 'Find a time.',
-  'noodle-dark': '<b>Find</b> a time<span class="nd-caret" aria-hidden="true"></span>',
+  'noodle-dark': 'Find a time<span class="nd-caret" aria-hidden="true"></span>',
   'noodle-gruvbox': 'find a <u>time</u>',
   'noodle-dracula': 'Find a time',
   'noodle-nord': '<b>Find a time.</b>',
