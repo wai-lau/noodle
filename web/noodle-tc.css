@@ -97,15 +97,15 @@
 }
 
 @font-face {
-  font-family: 'TC Nunito';
-  src: url('/fonts/tc-nunito-400.woff2?v=1') format('woff2');
+  font-family: 'TC Plex Sans';
+  src: url('/fonts/tc-ibm-plex-sans-400.woff2?v=1') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'TC Nunito';
-  src: url('/fonts/tc-nunito-700.woff2?v=1') format('woff2');
+  font-family: 'TC Plex Sans';
+  src: url('/fonts/tc-ibm-plex-sans-700.woff2?v=1') format('woff2');
   font-weight: 700;
   font-display: swap;
 }

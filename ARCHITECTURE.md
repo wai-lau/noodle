@@ -88,7 +88,8 @@ sand (owner: "default theme for both links should be the brown one"); the
 | `/noodle-tc`, `/noodle-tc/<slug>` | `noodle-sand` | `noodle-sand`: taridchange.com's sand-to-clay ground, rust, peach, deep green ink, Libre Baskerville + Almarai |
 
 **More palettes, chevrons only** (owner, 2026-12-02: five themes after popular
-editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-catppuccin` (Mocha),
+editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-carbon` (IBM Carbon Gray 100;
+it replaced `-catppuccin` 2026-12-03, too close to Dracula's purple),
 `-tokyo-night`, all dark, generated from each scheme's own hex (in the sheet's
 comments, with the measured contrast). Owner's rules, same day:
 - **Eight colours each, as `noodle-dark`**: ground (its slabs are its own
@@ -99,12 +100,12 @@ comments, with the measured contrast). Owner's rules, same day:
   2026-12-03; it was Baskerville on every palette from 12-02; sand's face for
   the title IS Baskerville, so the Tarid Change look keeps it): sand
   Almarai, dark Iosevka, Gruvbox IBM Plex Mono, Dracula Fira Code, Nord Rubik,
-  Catppuccin Nunito, Tokyo Night Exo 2 (`@font-face` in `noodle-tc.css`,
+  Carbon IBM Plex Sans, Tokyo Night Exo 2 (`@font-face` in `noodle-tc.css`,
   latin woff2 from fontsource, OFL: `web/fonts/OFL-NOTICE.txt`; a face loads
   only when its palette is on).
 - **`--tc-texture`** (layers between the grain and the gradient; `none` on
-  sand and dark): Gruvbox a lamp-glow, Dracula a purple haze, Nord an aurora,
-  Catppuccin a pastel mesh, Tokyo Night scanlines over a city glow.
+  sand and dark): Gruvbox a lamp-glow, Dracula a pink haze, Nord an aurora,
+  Carbon none (flat), Tokyo Night scanlines over a city glow.
   **`--tc-title-glow`** (`text-shadow` on the title, `none` but Dracula and
   Tokyo Night).
 - Chevron order = `PALETTES` order: sand, dark, then these five.
