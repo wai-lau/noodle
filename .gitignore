@@ -5,3 +5,5 @@ node_modules/
 web/noodle-demo.mp4
 # exec-fn tooling, pulled by scripts/pre-commit when cloned outside exec-fn
 /.exec-fn/
+# archaeology: local-only notes, kept out of the public repo
+/.archaeology/

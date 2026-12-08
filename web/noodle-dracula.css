@@ -14,7 +14,9 @@
    ground 6.0-6.6:1, on a picked day 4.0:1 (pink ink, re-measured 2026-12-03); cream on rust
    16.3:1; errors 4.5:1; today 8.4:1. */
 html:has(body.noodle-dracula) {
-  --tc-ink: 326 100% 74%;   /* #ff79c6: pink, so it parts from Catppuccin's mauve (since replaced by Carbon) (owner rule, 2026-12-03 (wording removed)) */
+  /* #ff79c6: pink, so it parts from Catppuccin's mauve (since replaced by Carbon)
+     (owner, 2026-12-03: the two purple themes looked too alike) */
+  --tc-ink: 326 100% 74%;
   --tc-cream: 60 30% 96%;   /* #f8f8f2 */
   --tc-peach: 230 15% 24%;   /* #343746: buttons, fields, cards */
   --tc-picked: 303 19% 29%;   /* #ff79c6 at 0.22 over #282a36 */
@@ -44,7 +46,8 @@ html:has(body.noodle-dracula) {
      the title wears Mali instead (owner, 2026-12-03) */
   --tc-serif: 'Noodle Glyphs', 'TC Fira Code', var(--tc-mono);
   --tc-sans: 'Noodle Glyphs', 'TC Fira Code', var(--tc-mono);
-  --tc-title-face: 'Noodle Glyphs', 'TC Mali', var(--tc-serif);   /* owner rule, 2026-12-03 (wording removed), "Mali" */
+  /* the owner's pick, 2026-12-03: a cuter face, then Mali by name */
+  --tc-title-face: 'Noodle Glyphs', 'TC Mali', var(--tc-serif);
   --tc-em: normal;
   --tc-label: var(--tc-cream);
   --tc-link: 191 97% 77%;   /* #8be9fd */

@@ -238,7 +238,8 @@ async function ndhRemove(e) {
   window.ndhCrop = ndhCrop;
 })();
 
-// The HOST'S PALETTE (owner rule, 2026-12-03 (wording removed)): a chevron step by the host of an end-to-end poll becomes a pending
+// The HOST'S PALETTE (owner rule, 2026-12-03: the theme the host picks
+// is saved): a chevron step by the host of an end-to-end poll becomes a pending
 // setting, sealed into the head with Commit like the title; every visitor then
 // opens the poll on it (noodle-vote.js). A guest's step stays this browser's.
 window.addEventListener('noodle:palette', function (e) {
