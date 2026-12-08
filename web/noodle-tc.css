@@ -50,7 +50,8 @@
   font-display: swap;
 }
 
-/* the editor-scheme palettes' text faces (owner rule, 2026-12-02 (wording removed); since 2026-12-03 the title wears it too).
+/* the editor-scheme palettes' text faces (owner rule, 2026-12-02: each
+   gets a face that suits it; since 2026-12-03 the title wears it too).
    Latin subsets from fontsource, OFL (fonts/OFL-NOTICE.txt); a face is only
    fetched when a palette uses it. */
 @font-face {
@@ -109,7 +110,8 @@
   font-display: swap;
 }
 
-/* Dracula's TITLE face only (owner rule, 2026-12-03 (wording removed), then "Mali"); its text stays Fira Code. */
+/* Dracula's TITLE face only (the owner's pick, 2026-12-03: a cuter face, then
+   Mali by name); its text stays Fira Code. */
 @font-face {
   font-family: 'TC Mali';
   src: url('/fonts/tc-mali-400.woff2?v=1') format('woff2');
@@ -178,7 +180,7 @@ body.noodle-tc::before {
 }
 
 /* a palette's screen OVER everything (--tc-overlay, none but dark's CRT:
-   owner, 2026-12-03 "CRT fx in matrix one"). Plain alpha, static: no blend
+   owner rule, 2026-12-03: the matrix theme gets the CRT effect). Plain alpha, static: no blend
    mode, no backdrop-filter, either of which re-reads the whole screen every
    frame under the blinking caret (exec-fn ARCHITECTURE, section 10). */
 body.noodle-tc::after {
@@ -792,7 +794,7 @@ body.noodle-tc {
   margin: 0 0 var(--space-8);
   border: none;
   padding: 0;
-  font-style: normal;   /* sand's slant too (owner rule, 2026-12-03 (wording removed)) */
+  font-style: normal;   /* sand's slant too (owner rule, 2026-12-03: no italics) */
   font-size: clamp(2.5rem, 12vw, 4rem);
   text-shadow: var(--tc-title-glow);
 }

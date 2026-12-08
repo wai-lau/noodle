@@ -1,5 +1,6 @@
 /* noodle-home -- the HOME link: the site's favicon, to the landing page, in
-   place of the site nav (owner rule, 2026-11-10 (wording removed)).
+   place of the site nav (owner rule, 2026-11-10: no nav bar on either
+   page, only a small favicon at the top left, like the spire page).
    Moved to the bottom centre of the page (owner, 2026-11-11): last in the
    shell, in the flow, so it sits under everything and never over the title.
    On every noodle page, every palette. */
@@ -16,7 +17,8 @@
   mask: url('/favicon.png') center / contain no-repeat content-box;
 }
 
-/* the link is drawn in the palette's ink (owner rule, 2026-12-02 (wording removed)): the favicon is one flat silhouette, so it
+/* the link is drawn in the palette's ink (owner rule, 2026-12-02: it matches the theme's main
+   colour and is twice as big): the favicon is one flat silhouette, so it
    is the MASK and the ink is the paint; the img stays, invisible, for its box
    and its alt (the background + mask on .nd-home above) */
 .nd-home img { display: block; width: calc(var(--space-7) * 2); height: calc(var(--space-7) * 2); opacity: 0; }
@@ -26,8 +28,8 @@
    keeps a band clear at its foot and the link is pulled up into it: at the
    screen's foot while the page fits, after the last thing on it when it does
    not. It was pinned absolute to the screen's foot until 2026-12-03, where a
-   short screen ran the owner's polls-per-day chart under it (owner: "the logo
-   kinda intersects with the bar chart"). */
+   short screen ran the owner's polls-per-day chart under it (the owner saw the logo
+   overlap the bar chart). */
 .page-scroll:has(#noodle-admin) #noodle-admin {
   /* the link's height, its bottom margin, one more margin of air */
   padding-bottom: calc(var(--space-7) * 2 + var(--space-1) * 2 + var(--space-6) * 2 + env(safe-area-inset-bottom, 0px));

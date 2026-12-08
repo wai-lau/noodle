@@ -76,8 +76,10 @@ chevrons, the owner's chart).
 
 **Front ends and palettes** (`pages.SKINS`, `pages.PALETTES`; owner,
 2026-10-23 .. 2026-11-10). ONE backend, one set of polls, ONE page, served
-under two bases that differ ONLY in the palette the page opens on (owner rule, 2026-11-10 (wording removed)). Since 2026-12-02 BOTH open on
-sand (owner: "default theme for both links should be the brown one"); the
+under two bases that differ ONLY in the palette the page opens on (owner
+rule, 2026-11-10: the two bases are one page, and only the default palette
+differs). Since 2026-12-02 BOTH open on
+sand (owner rule: both links default to the brown theme); the
 `SKINS` map stays so a base can differ again:
 
 | Base | Opens on | Look |
@@ -146,7 +148,8 @@ varied punctuation and formatting, "keep them on theme"; sand "Find a time."):
 DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
 wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
 one-cell `…` cramps the serif faces). Gruvbox: lowercase, no punctuation (owner).
-Dracula's title face is Mali (owner: "more girly and cute", then "Mali"), its text stays Fira.
+Dracula's title face is Mali (the owner's pick: a cuter face, then Mali by name), its text stays
+Fira.
 No headline is italic (sand's slant dropped, owner); Nord is bold "Find a time."; the dark
 palette's ends on a blinking block caret in place of its "..." (with both it wrapped) (`.nd-caret`, steady under reduced motion).
 "Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
@@ -176,7 +179,7 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   base's default, or this browser's choice. **The chevrons** (`.nd-pal`,
   drawn in CSS: noodle's font has no chevron glyph) sit either side of Create
   a poll on the start page and of the title on a poll, and step through
-  PALETTES, wrapping (owner rule, 2026-11-10 (wording removed)).
+  PALETTES, wrapping (owner rule, 2026-11-10: more colour schemes will follow).
   Each carries tiny captions (`.nd-pal-cap`, `--tc-fs-tiny` 9px, the one
   thing under the 16px floor, by owner request 2026-12-02): prev/next above
   the chevron, theme below, half a line clear of its ink.
@@ -184,7 +187,8 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   `localStorage noodle.palette` (this browser only: never a cookie, never
   sent; one choice for both bases) by swapping the body class, and sets or
   drops the `theme-color` tag to the palette's (dark `#000`; sand none, below).
-  **The host's palette** (owner rule, 2026-12-03 (wording removed)): on an end-to-end poll a chevron step by the HOST (`ndxIsHost`)
+  **The host's palette** (owner rule, 2026-12-03: the theme the host picks
+  is saved): on an end-to-end poll a chevron step by the HOST (`ndxIsHost`)
   is a pending setting, `NDV.pendingPalette`, sealed into the head's
   `palette` with Commit like the title (`noodle-host.js`, kept in the draft
   over a reload). Every visit then opens the poll on it, ONCE per visit
@@ -204,7 +208,8 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   follows to a poll and the other base, and never leaves the browser.
   **A new colour role in the structure is a new token in BOTH palettes**; the
   tests fail until it is.
-- **No site nav** (owner rule, 2026-11-10 (wording removed)): the shell's `.nd-home` link, the site favicon
+- **No site nav** (owner rule, 2026-11-10: only a small favicon at the top
+  left, like the spire page): the shell's `.nd-home` link, the site favicon
   to `/` (`noodle-home.css`). Moved to the BOTTOM CENTRE (owner,
   2026-11-11): last in the shell after `{{BODY}}`, in the flow, centred.
 - **The look**: built to "UX accessibility for elderly -- 12
@@ -883,7 +888,7 @@ verification); styles may be inline (seal inks are `style="--seal-hsl:…"`);
 (the key worker runs from a verified Blob); `object-src 'none'`; `base-uri 'none'`;
 `form-action 'self'`;
 `frame-ancestors 'none'`. The start page took the same policy on 2026-11-10
-(owner: "yes"), once the site nav and its inline script were gone; before
+(approved by the owner), once the site nav and its inline script were gone; before
 that it sent `frame-ancestors 'none'` alone. It matters there too: the start
 page MAKES an end-to-end poll's key (`noodle-claim.js`). **Testing it**: Playwright's
 `wait_for_function` compiles a string predicate in the page, which the policy

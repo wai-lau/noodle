@@ -42,7 +42,8 @@ Current design: [ARCHITECTURE.md §21](ARCHITECTURE.md).
 
 ### 21d. Storage and abuse bounds
 
-**Old polls keep the old rules** (owner rule, 2026-10-14 (wording removed)). The cost, accepted: an old poll's slug is still enough to flood that one poll.
+**Old polls keep the old rules** (owner rule, 2026-10-14: old polls must keep working, as special
+cases). The cost, accepted: an old poll's slug is still enough to flood that one poll.
 
 **Abuse bounds (2026-10-14).** A security audit showed a slug alone could add junk seats without end, each write re-sealing the whole file under the one lock: 1,500 seats = a 12 MB file, 327 ms lock holds. Hence `MAX_VOTERS`, `POLL_FILE_MAX`, the write limiter, and reads that never take the lock.
 
@@ -78,9 +79,17 @@ The `.nd-cal-wrap` / banner z-index layering was built to rise over the CRT stac
 
 ### 21i. `/noodle` and the chart
 
-**Poll list removed 2026-10-13** (Owner rule (wording removed).): the owner's table of sealed ids, the browser-side id mapping (`ndmIdOf`) and the `noodle.polls` localStorage it read are gone. Replaced by the per-day creation chart, backfilled once from the nginx access logs (14 days kept): a draft page (`?t=`) followed by a first successful commit, plus the owner's `POST /api/noodle-polls` — polls first seen before 2026-09-29 have no date and are not drawn; days before 2026-10-13 are backfilled. `created_at` is inside each poll's encryption and a file's mtime is its last write, hence counting as it happens.
+**Poll list removed 2026-10-13** (owner decision: the host page needs no list of polls): the owner's
+table of sealed ids, the browser-side id mapping (`ndmIdOf`) and the `noodle.polls` localStorage it
+read are gone. Replaced by the per-day creation chart, backfilled once from the nginx access logs
+(14 days kept): a draft page (`?t=`) followed by a first successful commit, plus the owner's `POST
+/api/noodle-polls` — polls first seen before 2026-09-29 have no date and are not drawn; days before
+2026-10-13 are backfilled. `created_at` is inside each poll's encryption and a file's mtime is its
+last write, hence counting as it happens.
 
-**Demo video** autoplayed under the button until 2026-10-03; Wai dropped it ("just have the thing in the middle"); the last two copies are in exec-fn's `.archaeology/media/`. `/noodle` blurb added 2026-10-13.
+**Demo video** autoplayed under the button until 2026-10-03; the owner dropped it, keeping only the
+button in the middle; the last two copies are in exec-fn's `.archaeology/media/`. `/noodle` blurb
+added 2026-10-13.
 
 **OG card:** the site's own icon falls back to white-on-transparent, which a light-mode preview draws white on white, hence the fixed dark `noodle-card.jpg`.
 
@@ -148,7 +157,7 @@ All owner calls, in order, one day:
 8. **"don't show the nav bar on either page, just show a lil favicon on the
    top left like the spire page"** -- `pages.set_nav` and exec-fn's
    `_noodle_nav` removed; `.nd-home`.
-9. **The start page took the strict CSP** (owner: "yes") once nothing inline
+9. **The start page took the strict CSP** (approved by the owner) once nothing inline
    ran there.
 
 **Incidents found on the way.**

@@ -45,12 +45,12 @@ def _og(title: str, desc: str, path: str) -> str:
 # palette it opens on. The base stays a path, not a redirect: the page builds
 # every link from it (data-base), so a poll made or shared on /noodle-tc keeps
 # /noodle-tc links and its guests open on sand too. base -> default palette.
-# Both open on sand since 2026-12-02 (owner: "default theme for both links
-# should be the brown one"); the map stays so a base can differ again.
+# Both open on sand since 2026-12-02 (owner rule: both links default to the
+# brown theme); the map stays so a base can differ again.
 SKINS = {"/noodle": "noodle-sand", "/noodle-tc": "noodle-sand"}
 
 # The PALETTES, in the order the chevrons step through them (noodle-palette.js;
-# owner rule, 2026-11-10 (wording removed)). Each is a sheet that declares
+# owner rule, 2026-11-10: more colour schemes will follow). Each is a sheet that declares
 # tokens and nothing else (tests/test_noodle_skins.py); every page loads them
 # all and the body's class picks one -- the front end's default, or the one this
 # browser chose (localStorage, never sent). name -> theme-color: what
@@ -83,7 +83,7 @@ def _page(title: str, body: str, og: str = "", base: str = "/noodle") -> str:
     # server strips the header, and its absence from the served HTML is itself
     # the tell -- and pins its scripts with SRI. The vote page had it alone
     # until 2026-11-10, while the start page ran the site nav's inline script
-    # (owner: "yes" to the start page taking it once the nav was gone).
+    # (the owner approved the start page taking it once the nav was gone).
     # VOTE_CSP_META is a trusted constant (no < > & "); keep the quotes literal
     # so the policy reads cleanly in View-Source. Guard a stray " just in case.
     meta = f'<meta http-equiv="Content-Security-Policy" content="{config.VOTE_CSP_META.replace(chr(34), "&quot;")}">'
@@ -132,8 +132,10 @@ def _kdf_attrs() -> str:
     return html.escape(json.dumps(kdf), quote=True)
 
 
-# The TAB title when a page has no real poll title (owner rule, 2026-12-02 (wording removed)): the start page, a sealed poll before the browser opens it, and a
-# poll still on its placeholder. noodle-e2e.js mirrors it (NDE_TAB_DEFAULT).
+# The TAB title when a page has no real poll title (owner rule, 2026-12-02: the tab
+# reads Noodle: Find a Time when a page has no title of its own): the start page,
+# a sealed poll before the browser opens it, and a poll still on its placeholder.
+# noodle-e2e.js mirrors it (NDE_TAB_DEFAULT).
 TAB_DEFAULT = "Noodle: Find a Time"
 _UNTITLED = ("", "title", "untitled noodle")   # drafts.UNTITLED + the pre-2026-10-03 one
 
