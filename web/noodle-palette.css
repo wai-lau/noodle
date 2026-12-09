@@ -13,7 +13,8 @@
    would push the chevrons out to the page's edges */
 .noodle-tc .nd-pal-row .nd-submit { margin-inline: 0; }
 
-/* "Create a poll" holds ONE size in every palette (owner rule, 2026-12-03 (wording removed)): each face set it 156-192px wide,
+/* "Create a poll" holds ONE size in every palette (owner, 2026-12-03: the
+   create-a-poll button keeps a fixed size): each face set it 156-192px wide,
    so a palette step jumped the chevrons. Fixed to fit the widest face. */
 .noodle-tc #nd-create .nd-submit {
   box-sizing: border-box;
