@@ -6,7 +6,6 @@ wait_for_function evaluates a string in the page; this one keeps the policy ON
 and polls from Python, through a plain poll's whole vote and an end-to-end
 poll's create -> commit -- so a policy that blocks something the page needs
 (the key worker, WebCrypto, a fetch, a style) fails here."""
-import hashlib
 import time
 
 import pytest
@@ -67,10 +66,10 @@ def test_a_plain_poll_votes_under_the_csp(browser, base_url, noodle_slug):
 
 def test_an_end_to_end_poll_is_created_and_committed_under_the_csp(browser, base_url):
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
-    guest = {"name": "guest_session", "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()}
+    guest = {"name": "guest_session", "value": guest_token()}
     ctx, slug = _context(browser, base_url, guest), None
     try:
         page = ctx.new_page()
@@ -94,12 +93,12 @@ def test_the_start_pages_run_under_the_csp(browser, base_url, who):
     the page loads and the colour-scheme chevrons go round."""
     import hashlib as _h
 
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     from noodle import config, pages
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
     cookie = ({"name": "session", "value": _h.sha256(f"session:{API_KEY}".encode()).hexdigest()} if who == "owner" else
-              {"name": "guest_session", "value": _h.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()})
+              {"name": "guest_session", "value": guest_token()})
     ctx = _context(browser, base_url, cookie)
     try:
         page = ctx.new_page()

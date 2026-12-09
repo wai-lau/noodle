@@ -10,7 +10,6 @@ through the live app, a host and three guests each in their OWN browser
 
 One plain poll (the owner API, the only way a plain poll is made now) and one
 end-to-end poll (made from /noodle, as every guest-made poll is)."""
-import hashlib
 
 import httpx
 import pytest
@@ -116,10 +115,10 @@ def test_a_plain_poll_end_to_end(browser, base_url, admin_headers):
 
 
 def test_an_end_to_end_poll_end_to_end(browser, base_url, admin_headers):
-    from conftest import TURNSTILE_SECRET
+    from conftest import TURNSTILE_SECRET, guest_token
     if not TURNSTILE_SECRET:
         pytest.skip("TURNSTILE_SECRET not set")
-    cookie = {"name": "guest_session", "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()}
+    cookie = {"name": "guest_session", "value": guest_token()}
     auth = {"Authorization": admin_headers["Authorization"]}
     title, note = "journey sealed", "bring snacks"
     hctx, host = _device(browser, base_url, cookie)

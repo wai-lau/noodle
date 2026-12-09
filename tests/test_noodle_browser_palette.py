@@ -3,7 +3,6 @@ chevrons on their poll, Commit seals the palette in the head, and a guest's
 fresh browser opens the poll on it; a guest's own step stays local. And the
 title's face: sand (the Tarid Change look) keeps Baskerville, every other
 palette sets the title in its own text face."""
-import hashlib
 
 import pytest
 
@@ -24,10 +23,10 @@ def _commit(page):
 
 def test_the_host_palette_is_saved_and_guests_open_on_it(browser, base_url):
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
-    cookie = hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()
+    cookie = guest_token()
     slug, ctxs = None, []
 
     def open_():

@@ -41,10 +41,9 @@ def _claim_pub(key: str) -> str:
 
 
 def test_an_end_to_end_poll_from_draft_to_rekey(browser, base_url):
-    import hashlib
 
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
     auth = {"Authorization": f"Bearer {API_KEY}"}
@@ -59,7 +58,7 @@ def test_an_end_to_end_poll_from_draft_to_rekey(browser, base_url):
 
     ctx = browser.new_context(viewport={"width": 430, "height": 932})
     ctx.add_cookies([{"name": "guest_session", "url": base_url,
-                      "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()}])
+                      "value": guest_token()}])
     host = ctx.new_page()
     try:
         # /noodle makes the key, in the browser, into the draft's address; the
