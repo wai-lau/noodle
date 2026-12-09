@@ -36,10 +36,10 @@ def test_the_owner_sees_polls_created_per_day(browser, base_url):
 
 
 def test_a_guest_never_sees_it(browser, base_url):
-    from conftest import TURNSTILE_SECRET
+    from conftest import TURNSTILE_SECRET, guest_token
     if not TURNSTILE_SECRET:
         pytest.skip("TURNSTILE_SECRET not set")
-    ctx, page = _page(browser, base_url, {"name": "guest_session", "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()})
+    ctx, page = _page(browser, base_url, {"name": "guest_session", "value": guest_token()})
     try:
         page.goto(f"{base_url}/noodle")
         page.wait_for_load_state("networkidle")

@@ -17,7 +17,6 @@ plain-poll support, and a security change that drops it deletes the entry
 here rather than bending for it. Neither file is in git: a slug IS the poll's
 key, and this repo is public.
 """
-import hashlib
 import json
 from pathlib import Path
 
@@ -34,10 +33,10 @@ HOST, GUEST = ("smoke host", "smoke host pass"), ("smoke guest", "smoke guest pa
 
 
 def _guest_cookie():
-    from conftest import TURNSTILE_SECRET
+    from conftest import TURNSTILE_SECRET, guest_token
     if not TURNSTILE_SECRET:
         pytest.skip("TURNSTILE_SECRET not set")
-    return {"name": "guest_session", "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()}
+    return {"name": "guest_session", "value": guest_token()}
 
 
 def _device(browser, base_url, cookie=None):

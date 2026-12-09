@@ -56,13 +56,12 @@ def _method(page):
 
 
 def test_a_lockdown_seat_uses_pbkdf2_everywhere_and_keeps_it(browser, base_url):
-    import hashlib
 
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
-    cookie = hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()
+    cookie = guest_token()
     slug, ctxs = None, []
 
     def open_(lockdown):

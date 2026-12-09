@@ -38,15 +38,14 @@ def _commit(page):
 
 
 def test_forged_and_stripped_records_never_show(browser, base_url):
-    import hashlib
 
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
     ctx = browser.new_context(viewport={"width": 430, "height": 932})
     ctx.add_cookies([{"name": "guest_session", "url": base_url,
-                      "value": hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()}])
+                      "value": guest_token()}])
     slug = None
     try:
         page = ctx.new_page()

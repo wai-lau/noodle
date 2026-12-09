@@ -2,7 +2,6 @@
 a top date, Save seals it in the head, and a guest sees it under the title;
 a guest gets no table. And /noodle-tc's layout around it: ONE card holding
 the legend and the host's top dates, then Save, its status and any error."""
-import hashlib
 
 import pytest
 
@@ -29,10 +28,10 @@ def _join(page, link, name, pw):
 
 def test_the_host_picks_an_event_time_and_everyone_sees_it(browser, base_url):
     import httpx
-    from conftest import API_KEY, TURNSTILE_SECRET
+    from conftest import API_KEY, TURNSTILE_SECRET, guest_token
     if not API_KEY or not TURNSTILE_SECRET:
         pytest.skip("API_KEY / TURNSTILE_SECRET not set")
-    cookie = hashlib.sha256(f"guest:{TURNSTILE_SECRET}".encode()).hexdigest()
+    cookie = guest_token()
     slug, ctxs = None, []
 
     def open_():
