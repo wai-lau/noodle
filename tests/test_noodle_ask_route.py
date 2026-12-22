@@ -4,11 +4,13 @@ The model call is blocking. On asyncio's shared thread pool, as many slow asks
 as it has threads stalled every other `to_thread` in the process.
 """
 import asyncio
+import base64
 import json
 import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -18,7 +20,7 @@ from noodle_helpers import make_poll  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "api"))
 anthropic = pytest.importorskip("anthropic")
-from noodle import ask, config, llm, routes, store  # noqa: E402
+from noodle import ask, config, drafts, llm, routes, store  # noqa: E402
 
 
 class Req:
@@ -84,3 +86,22 @@ def test_the_model_client_gives_up_before_the_proxy_does(monkeypatch):
         llm.call("s", "u")
     assert made == {"timeout": config.ASK_TIMEOUT_S, "max_retries": config.ASK_RETRIES}
     assert config.ASK_TIMEOUT_S * (1 + config.ASK_RETRIES) < 60
+
+
+def test_the_longest_ask_the_page_may_send_fits_the_body_cap(monkeypatch, tmp_path):
+    """VIEW_MAX_DAYS days with a full question in four-byte characters, as a draft's page
+    sends it (JSON.stringify: no spaces, nothing escaped)."""
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(drafts, "_secret", None)
+    ask._hits.clear()
+    monkeypatch.setattr(llm, "call", lambda _s, _u: {"reading": "x", "rules": []})
+    claim = base64.urlsafe_b64encode(bytes([7]) * 32).decode().rstrip("=")
+    d = drafts.new(claim)
+    first = date(2026, 10, 1)
+    body = {"text": "\U0001f35c" * config.ASK_MAX_CHARS, "halves": True, "draft": d["token"],
+            "dates": [(first + timedelta(days=i)).isoformat()
+                      for i in range(config.VIEW_MAX_DAYS)]}
+    req = Req(body)
+    req.raw = json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode()
+    req.headers["content-length"] = str(len(req.raw))
+    assert asyncio.run(routes.noodle_ask(d["slug"], req))["reading"] == "x"

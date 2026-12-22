@@ -41,7 +41,9 @@ DAY_CODE = "d"
 # ── request bodies (bytes) ───────────────────────────────────────────────────
 BODY_MAX_CREATE = 1024
 BODY_MAX_VOTE = 8192
-BODY_MAX_ASK = 1024
+# Holds VIEW_MAX_DAYS dates (13 bytes each), ASK_MAX_CHARS four-byte characters
+# and a draft token: about 3.7 KB. Raise it with either of them.
+BODY_MAX_ASK = 4096
 
 # ── identity ─────────────────────────────────────────────────────────────────
 # Argon2id, run in a Web Worker in the browser. m is KiB (hash-wasm's unit).

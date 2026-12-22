@@ -306,7 +306,8 @@ before it becomes a path component. The owner's `/noodle` page uses the same
 `/new` a guest would; the titled owner endpoint is direct-API only.
 
 Every body is capped on declared `Content-Length` AND actual bytes read:
-`BODY_MAX_CREATE` 1024, `BODY_MAX_VOTE` 8192, `BODY_MAX_ASK` 1024. Vote pages
+`BODY_MAX_CREATE` 1024, `BODY_MAX_VOTE` 8192, `BODY_MAX_ASK` 4096
+(a full `VIEW_MAX_DAYS` calendar and the longest question). Vote pages
 send `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, `no-store`, so a
 slug never leaks via Referer. CSP: see 21m.
 
