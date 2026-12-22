@@ -110,6 +110,21 @@ def test_the_routes_throttle_writes_but_never_the_suite(monkeypatch, slug):
     assert c.post(f"/api/noodle/{slug}/remove", json={}, headers={"x-ratelimit-exempt": "the-suite"}).status_code != 429
 
 
+def test_a_write_reads_the_poll_only_to_check_a_refusal(monkeypatch, slug):
+    """Decrypting a full poll costs about 11 ms, the limiter microseconds: asking
+    the poll's age first made every flooded request pay for the whole file."""
+    import asyncio
+    from types import SimpleNamespace
+    from noodle import routes
+    monkeypatch.setattr(config, "WRITE_IP_RATE", 1)
+    limits._hits.clear()
+    loads, real = [], store.load
+    monkeypatch.setattr(store, "load", lambda s: loads.append(s) or real(s))
+    req = SimpleNamespace(headers={"x-real-ip": "203.0.113.9"}, client=None)
+    assert asyncio.run(routes._throttled(req, slug)) is None and loads == []
+    assert asyncio.run(routes._throttled(req, slug)).status_code == 429 and loads == [slug]
+
+
 def test_a_read_never_waits_for_the_write_lock(slug):
     got = []
     with store._LOCK:   # another poll's long write, say

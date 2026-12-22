@@ -513,7 +513,8 @@ joined").
 gets 409 "this poll is full"; a seated key can always re-vote); sealed file
 never past `POLL_FILE_MAX`=2,000,000 bytes (`store.TooBig` -> 413); every signed
 write is limited per IP (`WRITE_IP_RATE` 60 / 600s) and per poll
-(`WRITE_POLL_RATE` 300 / 3600s) by `limits.py` (429 + `Retry-After`). The page
+(`WRITE_POLL_RATE` 300 / 3600s) by `limits.py` (429 + `Retry-After`); the
+limiter runs before the poll is read. The page
 opens at most `NDE_MAX_SEATS`=250 seats.
 
 **Old polls keep the old rules.** Every poll created since 2026-10-14 carries

@@ -132,12 +132,15 @@ async def noodle_poll(slug: str):
 async def _throttled(request: Request, slug: str) -> JSONResponse | None:
     """A signed write over its rate limit (limits.py) -> the 429 to send. The
     test suite's requests are exempt, as from every other noodle limit, and so
-    is a poll made under the old rules (store.RULES)."""
-    if _rate_exempt(request) or await asyncio.to_thread(store.is_legacy, slug):
+    is a poll made under the old rules (store.RULES). Its age is read only on a
+    refusal: that decrypts the whole poll, and the limiter costs next to nothing."""
+    if _rate_exempt(request):
         return None
     try:
         limits.take_write(slug, _client_ip(request))
     except limits.Limited as e:
+        if await asyncio.to_thread(store.is_legacy, slug):
+            return None
         return JSONResponse({"error": str(e), "retry_after": e.retry_after}, status_code=429,
                             headers={"Retry-After": str(e.retry_after)})
     return None
