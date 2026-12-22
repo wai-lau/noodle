@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Request
@@ -199,11 +200,15 @@ async def noodle_rekey(slug: str, request: Request):
     return await _signed(rekey.rekey, e2e.rekey, slug, request)
 
 
+_ASK_POOL = ThreadPoolExecutor(config.ASK_THREADS, thread_name_prefix="noodle-ask")
+
+
 @router.post("/api/noodle/{slug}/ask")
 async def noodle_ask(slug: str, request: Request):
     body = await _json_body(request, config.BODY_MAX_ASK)
     try:
-        return await asyncio.to_thread(ask.ask, slug, body, _client_ip(request), _rate_exempt(request))
+        return await asyncio.get_running_loop().run_in_executor(
+            _ASK_POOL, ask.ask, slug, body, _client_ip(request), _rate_exempt(request))
     except ask.AskError as e:
         headers = {"Retry-After": str(e.retry_after)} if e.retry_after else None
         return JSONResponse({"error": e.msg, "retry_after": e.retry_after},

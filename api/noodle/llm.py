@@ -75,7 +75,8 @@ def call(system: str, user: str) -> dict:
     caller validates and clamps). Reads ANTHROPIC_API_KEY from the env."""
     global _client
     if _client is None:
-        _client = anthropic.Anthropic()
+        _client = anthropic.Anthropic(timeout=config.ASK_TIMEOUT_S,
+                                      max_retries=config.ASK_RETRIES)
     msg = _client.messages.create(
         model=config.ASK_MODEL,
         max_tokens=config.ASK_MAX_TOKENS,

@@ -75,6 +75,12 @@ ASK_IP_WINDOW_S = 3600   # ... per this many seconds (in memory)
 # per-IP window alone let proxies spend without bound (<= ~$1/h at most here).
 ASK_GLOBAL_RATE = 120
 ASK_GLOBAL_WINDOW_S = 3600
+# The model call blocks a thread. Asks get their own few, so slow ones queue
+# behind each other and never hold the pool the whole app shares.
+ASK_THREADS = 2
+# Both tries together stay under nginx's 60s: the asker gets noodle's own error.
+ASK_TIMEOUT_S = 20
+ASK_RETRIES = 1
 
 # Starting a poll (the public /noodle page): drafts per client IP.
 NEW_RATE = 20

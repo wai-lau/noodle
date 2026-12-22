@@ -715,6 +715,11 @@ under one lock BEFORE the model call; a refused ask is not recorded):
 for all asks (each is a paid Haiku call). No per-voter limit (a key is free to
 mint). `ASK_MAX_CHARS`=280, `VIEW_MAX_DAYS`=186, `ASK_MAX_TOKENS`=1024 (a
 truncated tool call raises `Truncated` -> 422; other model failure -> 502).
+
+**Asks run on their own `ASK_THREADS`=2 threads** (`routes._ASK_POOL`), never on
+asyncio's shared pool: the model call blocks, and a few slow ones there stalled
+every other threaded job in the app. The client gives up after `ASK_TIMEOUT_S`=20
+and retries `ASK_RETRIES`=1 time. Pinned by `tests/test_noodle_ask_route.py`.
 History: ARCHAEOLOGY.md 21h.
 
 ### 21i. `/noodle` and link previews
