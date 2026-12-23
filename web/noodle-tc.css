@@ -199,7 +199,7 @@ body.noodle-tc {
      asked for tiny, 2026-12-02); [P2] reading line height */
   --tc-fs-body: 18px;
   --tc-fs-small: 16px;
-  --tc-fs-tiny: 9px;    /* the chevrons' prev/next + theme captions */
+  --tc-fs-tiny: 13px;   /* the chevrons' prev/next + theme captions */
   --tc-lh: 1.5;
   --tc-press: 3px;    /* [P5] the pressable lip under a button */
   --tc-weekcol: 28px;   /* the calendar's week column: just the month's name */

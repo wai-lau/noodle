@@ -180,8 +180,9 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   drawn in CSS: noodle's font has no chevron glyph) sit either side of Create
   a poll on the start page and of the title on a poll, and step through
   PALETTES, wrapping (owner rule, 2026-11-10: more colour schemes will follow).
-  Each carries tiny captions (`.nd-pal-cap`, `--tc-fs-tiny` 9px, the one
-  thing under the 16px floor, by owner request 2026-12-02): prev/next above
+  Each carries tiny captions (`.nd-pal-cap`, `--tc-fs-tiny` 13px, the one
+  thing under the 16px floor; 9px until the owner chose a readable size,
+  2026-12-22): prev/next above
   the chevron, theme below, half a line clear of its ink.
   `noodle-palette.js` runs FIRST in the body, before anything paints, applies
   `localStorage noodle.palette` (this browser only: never a cookie, never
