@@ -51,7 +51,7 @@ cascade**: `chrome.css` (exec-fn) → `noodle.css` → `noodle-identity.css` →
 `noodle-admin.css` → `noodle-created.css` → `noodle-foot.css` → `noodle-cal.css`
 → **`noodle-tc.css`** (the structure) → `noodle-palette.css` (the chevrons) →
 `noodle-home.css` (the corner home link) → every PALETTE sheet
-(`noodle-dark.css`, `noodle-sand.css`; `pages.PALETTES` order).
+(`noodle-sand.css`, `noodle-dark.css`, then the five editor schemes; `pages.PALETTES` order).
 
 **JS** (`web/`). The SHELL loads, on every page: `noodle-tc-copy.js` (in the
 `<head>`, the wording), `noodle-tc-legend.js` (deferred, the pip legend) and
@@ -90,8 +90,8 @@ sand (owner rule: both links default to the brown theme); the
 **More palettes, chevrons only** (owner, 2026-12-02: five themes after popular
 editor schemes): `noodle-gruvbox`, `-dracula`, `-nord`, `-carbon` (IBM Carbon;
 it replaced `-catppuccin` 2026-12-03, too close to Dracula's purple),
-`-tokyo-night`. **Gruvbox and Carbon are LIGHT** since 2026-12-03 (owner:
-(wording removed)): Gruvbox Light and
+`-tokyo-night`. **Gruvbox and Carbon are LIGHT** since 2026-12-03 (owner
+rule: two of the five are light): Gruvbox Light and
 Carbon Gray 10, each with sand's light-ground voter inks and the title in
 its calendar heads' colour (orange, IBM blue); the rest are dark. All generated from each scheme's own hex (in the sheet's
 comments, with the measured contrast). Owner's rules, same day:
@@ -142,8 +142,8 @@ errors (Red 70) and Gruvbox's today (purple; the yellow was 2.6:1 on a picked
 day), and every footer/home/e2e link to a 44px target. Left: the host's crop
 handles are 22px tall (drag targets, wide).
 
-**The start page's headline speaks each palette's voice** (owner, 2026-12-03:
-varied punctuation and formatting, (wording removed); sand "Find a time."):
+**The start page's headline speaks each palette's voice** (owner rule, 2026-12-03:
+varied punctuation and formatting, each in keeping with its palette; sand reads "Find a time."):
 `noodle-palette.js` `NDP_BRAND`, set on every palette step and at
 DOMContentLoaded. Each must stay ONE line at 4rem on a 382px phone (Dracula's
 wide Fira dropped its "..." for that); ellipses are ASCII `...` (Mayukai's
@@ -152,8 +152,8 @@ Dracula's title face is Mali (the owner's pick: a cuter face, then Mali by name)
 Fira.
 No headline is italic (sand's slant dropped, owner); Nord is bold "Find a time."; the dark
 palette's ends on a blinking block caret in place of its "..." (with both it wrapped) (`.nd-caret`, steady under reduced motion).
-"Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner:
-(wording removed); the faces set it 156-192px).
+"Create a poll" is a fixed `--space-10 * 6.5` wide in every palette (owner rule:
+one fixed size; the faces set it 156-192px).
 
 - **Why two bases and not a redirect**: the page builds every link from its
   base (`data-base`: `noodle-admin.js` post-create redirect, `noodle-e2e.js`
@@ -207,7 +207,7 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   bases; the same visible words and elements on both (start page, name step,
   pick step); the chevrons go round, the choice survives a reload and
   follows to a poll and the other base, and never leaves the browser.
-  **A new colour role in the structure is a new token in BOTH palettes**; the
+  **A new colour role in the structure is a new token in EVERY palette**; the
   tests fail until it is.
 - **No site nav** (owner rule, 2026-11-10: only a small favicon at the top
   left, like the spire page): the shell's `.nd-home` link, the site favicon
@@ -277,13 +277,13 @@ palette's ends on a blinking block caret in place of its "..." (with both it wra
   ARCHAEOLOGY 21. That CSS stays as the base the structure layers over; it
   is no longer served on its own.
 
-**Tests** (`tests/test_noodle_*.py`): unit — isolation, crypt (at rest), votes,
-host, rekey, drafts, ask, rules, holidays, names, convert, toggle, glyphs,
-limits, stats, legacy, hardening, e2e, e2e_view, skins (front-end drift). Browser (WebKit/Playwright) —
-`test_noodle_browser.py` (sign/vote), `_page`, `_host`, `_keys`, `_created`,
-`_e2e`, `_signed`, `_csp`, `_journey`, `_tc` (wording + drift, both front ends; the palette chevrons); helpers in `tests/noodle_helpers.py`.
-exec-fn's side: the `noodle_slug` fixture (root `conftest.py`, a fresh poll per
-session), smoke rows in `tests/test_smoke.py`.
+**Tests** (`tests/test_noodle_*.py`): unit — isolation, crypt (at rest), votes, host, rekey, drafts,
+ask, ask_route, rules, holidays, names, convert, toggle, glyphs, limits, stats, legacy, hardening,
+e2e, e2e_view, kdf_pin, verify, skins (front-end drift). Browser (WebKit/Playwright) —
+`test_noodle_browser.py` (sign/vote), `_page`, `_host`, `_keys`, `_created`, `_e2e`, `_signed`,
+`_csp`, `_journey`, `_smoke`, `_event`, `_lockdown`, `_palette`, `_tc` (wording + drift, both front
+ends); helpers in `tests/noodle_helpers.py`. exec-fn's side: the `noodle_slug` fixture (root
+`conftest.py`, a fresh poll per session), smoke rows in `tests/test_smoke.py`.
 
 ### 21a. Access tiers & routes
 
@@ -581,8 +581,8 @@ state; the grid's corner flips every button; row/column buttons start OFF. Every
 toggle/mode/copy glyph exists ONLY in `web/fonts/noodle-seal.woff2` under
 `'Noodle Glyphs'`, named FIRST in the stack (21j).
 
-The **split** checkbox (host-only) sits on the calendar's first row (the
-always-past week above today), INSIDE the grid, detached before every rebuild.
+The **split** checkbox (host-only) sits under the step line, outside the grid (`--nd-split-in-grid`
+in `noodle-tc.css`, since 2026-10-31; before that on the calendar's first row).
 
 **The crop** (`noodle-crop.js`, `NDX`): host-only, no button — two draggable grip
 lines (`.nd-crop-h`) on the endless calendar's edges. The top can't go above THIS
@@ -745,18 +745,16 @@ count), tooltip on hover/focus/tap, peak on its cap
 answers. Sealed polls can't say when they were made, so `stats.py` COUNTS
 creations as they happen (`store.try_create` / `drafts.ensure` report whether
 they wrote one; routes record it), skipping rate-exempt (test suite) requests.
-The title (`.nd-brand`) is big, glowing, **Courier New** — a system font
-everywhere.
+The title (`.nd-brand`) is the palette's own headline, in its own face (`NDP_BRAND`, above).
 
-Open Graph on every noodle page (`pages._og`): title, description (poll note or
-`OG_DESC`), one fixed dark card (`web/noodle-card.jpg`, 1200x630 — the site icon
-is white-on-transparent and draws white on white), absolute URLs
-(`config.ORIGIN`, env `NOODLE_ORIGIN`). `theme-color` is `#000`, deliberately NOT
-noodle green (it paints an installed PWA's title bar). On e2e polls the server
-HTML and preview say only "noodle". Meta caches previews for weeks (Facebook
-Sharing Debugger re-scrapes; Discord has none — append `?1`). Lines are 2px
-(borders, crop lines, split diagonal).
-History: ARCHAEOLOGY.md 21i.
+Open Graph on every noodle page (`pages._og`): title, description (poll note or `OG_DESC`), one
+fixed dark card (`web/noodle-card.jpg`, 1200x630 — the site icon is white-on-transparent and draws
+white on white), absolute URLs (`config.ORIGIN`, env `NOODLE_ORIGIN`). `theme-color` is
+the palette's ground (sand sets none; `pages.PALETTES`), never noodle green: it paints an installed
+PWA's title bar. On e2e polls the preview
+says only "noodle" and the served tab title is `TAB_DEFAULT`. Meta caches previews for weeks
+(Facebook Sharing Debugger re-scrapes; Discord has none — append `?1`). Lines are 2px (borders, crop
+lines, split diagonal). History: ARCHAEOLOGY.md 21i.
 
 ### 21j. Glyph font
 
@@ -848,7 +846,8 @@ and a non-legacy e2e poll stored with NO claim and NO voters (403 on first vote)
 **Sealed** (AES-256-GCM, WebCrypto, `iv(12)||ct` base64, `CT_MAX` 6000 chars;
 AAD = `noodle e2e v1|<slug>|<kind>|<pub>`, so the server can't move a vote to
 another voter or pass it off as settings): `head` = `{title, note, halves, from,
-to}`, sealed WHOLE each time; each voter = `{name, slots}`, keyed by pub.
+to, event, palette}`, sealed WHOLE each time; each voter = `{name, display, slots}` (+ `kdf` on a
+PBKDF2 seat, 21b), keyed by pub.
 **The server still sees and enforces**, by key alone: public keys, vote order,
 timestamps; only you change your seat; the FIRST key to vote — the creator's, by
 the claim — is host (order 0, so the host's first Commit sends the VOTE before
