@@ -33,9 +33,9 @@ function ndpTheme(color) {
 }
 
 // the start page's HEADLINE, said in each palette's own voice (owner,
-// 2026-12-03: punctuation and formatting varied, (wording removed); sand
-// (wording removed); no italics). Dark's caret blinks. Fixed markup, never user text. One line at
-// 4rem on a phone, so the button under it stays put.
+// 2026-12-03: varied punctuation and formatting, each in keeping with its palette;
+// sand ends with a period; no italics). Dark's caret blinks. Fixed markup, never user text.
+// One line at 4rem on a phone, so the button under it stays put.
 var NDP_BRAND = {
   'noodle-sand': 'Find a time.',
   'noodle-dark': 'Find a time<span class="nd-caret" aria-hidden="true"></span>',

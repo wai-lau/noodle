@@ -43,8 +43,8 @@ _FORMAT = 1
 
 
 # The rules a poll was MADE under, stamped as "v" on every poll created since
-# 2026-10-14. A poll without it is OLD and keeps the old rules (owner,
-# 2026-10-14: (wording removed)) wherever a
+# 2026-10-14. A poll without it is OLD and keeps the old rules (owner
+# rule, 2026-10-14: old polls keep working, as special cases) wherever a
 # new rule could refuse or hide something an honest voter does: no seat or
 # file-size cap, no per-poll write limit (routes.py), an end-to-end poll with
 # no claim still seats its first voter as host (e2e.py), and pages show its

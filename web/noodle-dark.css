@@ -1,5 +1,8 @@
 /* noodle-dark -- /noodle's PALETTE and FACES over the Tarid Change structure
-   (noodle-tc.css, pages.SKINS). Owner, 2026-11-10: (wording removed); (wording removed); (wording removed); (wording removed).
+   (noodle-tc.css, pages.SKINS). Owner rule, 2026-11-10: noodle-tc
+   replaces noodle but keeps noodle's colours and monospace; each noodle-tc
+   colour gets its own counterpart; white, gray, black and two greens, little
+   marigold, red for errors.
 
    TOKENS ONLY: the same set as noodle-sand.css, /noodle-tc's palette
    (tests/test_noodle_skins.py), each in the same role:

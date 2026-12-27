@@ -1,4 +1,5 @@
-"""Polls made BEFORE the 2026-10-14 rules keep the old ones (owner: (wording removed)). A poll without the "v" stamp
+"""Polls made BEFORE the 2026-10-14 rules keep the old ones (owner rule:
+old polls keep working, as special cases). A poll without the "v" stamp
 (noodle/store.py RULES) is old: no seat or file-size cap, no per-poll write
 limit, an end-to-end poll with no claim seats its first voter as host as it
 always did, and its pages accept unsigned records. New polls get every rule."""

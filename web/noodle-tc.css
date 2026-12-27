@@ -744,8 +744,8 @@ body.noodle-tc {
    L-shaped corners plus a centre tick on the top and bottom edges -- the
    draggable ones -- and no side ticks, which would promise a sideways crop
    there is none of. What it leaves out goes darker, by the palette's SHADE
-   filter (on sand the shared grayscale + 0.55 read near-black, owner:
-   (wording removed); on black a plain darkening shows nothing). */
+   filter (on sand the shared grayscale + 0.55 read near-black, too much
+   contrast; on black a plain darkening shows nothing). */
 .noodle-tc .nd-shade { backdrop-filter: var(--tc-shade); }
 
 .noodle-tc .nd-grid .nd-crop-h {

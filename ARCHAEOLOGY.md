@@ -26,7 +26,13 @@ Current design: [ARCHITECTURE.md §21](ARCHITECTURE.md).
 
 **The 2026-10-14 security audit** (`eb126ad`, `924baef`, `594fea8`, `9b8a8dc`, `858258f`, `4e6a0af`): a slug alone could add junk seats without end, each write re-sealing the whole file under the one lock (1,500 seats = a 12 MB file, 327 ms holds) → `MAX_VOTERS`, `POLL_FILE_MAX`, write rate limits, reads that skip the lock; Ask accepted any made-up slug and a fresh one per call dodged the per-poll window (~$12/day per IP) → a stored poll or its own draft token, plus a global ceiling; degenerate small-order Ed25519 keys verified for any message, a removed/rekeyed key's body could be replayed inside the skew window, and a lone surrogate in signed text was a 500 → `sig.valid_pub`, `poll["gone"]` tombstones, `surrogatepass`; a server that also held an e2e poll's key could re-seal anyone's vote → signatures kept and checked by the PAGE (`ndeTrusted`); the passphrase sat in localStorage in plain text → only the non-extractable KEY is kept, in IndexedDB. The same day the fixes were made non-breaking: every poll carries a rules stamp `"v": 2` and older polls keep the old rules as special cases (21d, `tests/test_noodle_legacy.py`).
 
-**The 2026-10-03 simplification.** The CRT stack came off noodle (feedback: the site's one plain page), the autoplaying demo video under `/noodle`'s button was dropped ((wording removed)), the argon2id recipe box went, and the page became one section at a time (`you` then `pick`). On 2026-10-13 `/noodle`'s poll list went too, and with it the browser-side `noodle.polls` entry that held every opened poll's link, `#k=` key included; a per-day creation chart replaced it. Drafts were re-keyed per poll + NAME (not passphrase) on 2026-09-27 (`cba52e6`) after a stale draft under an earlier key beat a freshly saved vote.
+**The 2026-10-03 simplification.** The CRT stack came off noodle (feedback: the site's one plain
+page), the autoplaying demo video under `/noodle`'s button was dropped (only the box in the middle
+stays), the argon2id recipe box went, and the page became one section at a time (`you` then
+`pick`). On 2026-10-13 `/noodle`'s poll list went too, and with it the browser-side `noodle.polls`
+entry that held every opened poll's link, `#k=` key included; a per-day creation chart replaced it.
+Drafts were re-keyed per poll + NAME (not passphrase) on 2026-09-27 (`cba52e6`) after a stale draft
+under an earlier key beat a freshly saved vote.
 
 ### 21b. Identity and the vote page
 
@@ -117,7 +123,7 @@ A busy hour of pre-commit runs from this box spent noodle's 20-per-hour draft li
 
 All owner calls, in order, one day:
 
-1. **(wording removed)**
+1. **noodle-tc replaces noodle, in noodle's own colours**
    -- /noodle took the Tarid Change structure, wording and pip legend over a
    palette sheet (`noodle-dark.css`) that folded every TC colour into green +
    black. Gone with it: /noodle's own look -- seal art, the roster row
@@ -130,26 +136,32 @@ All owner calls, in order, one day:
    `test_the_calendar_toggle_icons_actually_render`,
    `test_the_pick_note_shows_only_once_unlocked`), and the e2e test lost its
    host-removes-a-guest step (the button is hidden on both bases).
-2. **(wording removed)** + **(wording removed)** -- one counterpart per TC token instead of two
+2. **noodle's monospace comes back, and each noodle-tc colour gets its own
+   counterpart** -- one counterpart per TC token instead of two
    colours for all. A first mapping used marigold for cream and ember for
    rust; replaced within the hour by
-3. **(wording removed)**, **"red for errors"** -- the current dark palette:
+3. **White, gray, black and two greens, little marigold, red for errors**
+   -- the current dark palette:
    marigold on today alone, a red `--tc-ember`.
-4. **(wording removed)** -- the TC link rule
+4. **No underlines in the navs** -- the TC link rule
    (`.noodle-tc a`) underlined the site nav /noodle then carried. Moot after 8.
-5. **(wording removed)** -- the TC palette moved out of `noodle-tc.css` into
+5. **No repeated code, and tests that catch drift** -- the TC palette moved out of `noodle-tc.css`
+   into
    `noodle-sand.css`; every palette-specific override became a role token, so
    a palette is tokens only; `test_noodle_skins.py` + the WebKit drift test.
    The palette lint counted `--tc-gray: var(--gray-hsl)` as a new
    alpha-1 use of gray; aliases stopped counting as usages (exec-fn
-   `scripts/lint-colors.py` `_ALIAS`, the owner's (wording removed)).
-6. **Chevrons** beside Create a poll and the title, (wording removed), the choice in the browser only: every page loads every palette.
-7. **(wording removed)** -- the owner
+   `scripts/lint-colors.py` `_ALIAS`, an exemption the owner
+   allowed).
+6. **Chevrons** beside Create a poll and the title, since more colour
+   schemes were coming, the choice in the browser only: every page loads every palette.
+7. **noodle and noodle-tc become the same page** -- the owner
    offered a redirect; kept as two bases instead, because the page builds its
    links from its base and a /noodle-tc poll's guests must still open on sand.
    A test had read the old SKINS nav flag as the theme-color by accident
    (True/False lined up with "has one"/"has none").
-8. **(wording removed)** -- `pages.set_nav` and exec-fn's
+8. **No nav bar on either page, only a small icon at the top left, as on
+   /spire** -- `pages.set_nav` and exec-fn's
    `_noodle_nav` removed; `.nd-home`.
 9. **The start page took the strict CSP** (approved by the owner) once nothing inline
    ran there.

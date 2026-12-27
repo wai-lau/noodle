@@ -39,8 +39,9 @@ def _og(title: str, desc: str, path: str) -> str:
     return "\n".join(out + ['<meta name="twitter:card" content="summary_large_image">'])
 
 
-# The FRONT ENDS: one backend, one set of polls, ONE page (owner, 2026-11-10:
-# (wording removed)). Two bases serve it, and differ only in the
+# The FRONT ENDS: one backend, one set of polls, ONE page (owner rule,
+# 2026-11-10: noodle and noodle-tc are the same page, and noodle-tc only
+# defaults to the tc colours). Two bases serve it, and differ only in the
 # palette it opens on. The base stays a path, not a redirect: the page builds
 # every link from it (data-base), so a poll made or shared on /noodle-tc keeps
 # /noodle-tc links and its guests open on sand too. base -> default palette.
