@@ -482,7 +482,8 @@ body.noodle-tc {
 
 /* ONE weight for every day number. The shared sheet says a day's state with
    its weight (bold = pickable or picked, regular = past / not offered), and
-   in Almarai bold reads as a bigger size -- (wording removed) (owner, 2026-10-23). Here state is said by other means: peach fill
+   in Almarai bold reads as a bigger size (the owner asked on
+   2026-10-23 why some dates differ in size). Here state is said by other means: peach fill
    (picked), the outline (offered), the strike (past). Specificity matches
    the shared .nd-grid.host .nd-d:not(...) .nd-n rule; loaded later, it wins. */
 .noodle-tc .nd-cal-wrap .nd-grid .nd-d .nd-n { font-weight: var(--fw-bold); }

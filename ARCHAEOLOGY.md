@@ -24,7 +24,18 @@ Current design: [ARCHITECTURE.md §21](ARCHITECTURE.md).
 
 **The first vote used to decide the host, and the draft token was visible.** From 2026-10-09 end-to-end drafts were handed out as a bare HMAC over `e2e\0`+slug. That token appears in the server, its nginx access log and anyone watching either, and the FIRST vote on a poll becomes host (order 0, with the head/remove powers) — so an observer could vote first and take the seat (fixed 2026-10-12, `eab07af`: the creator's CLAIM key, ARCHITECTURE.md 21m). The bare-HMAC plain drafts (before 2026-10-09) stayed accepted until 2026-10-14 for the same reason, then were retired too; polls already made from either are untouched.
 
-**The 2026-10-14 security audit** (`eb126ad`, `924baef`, `594fea8`, `9b8a8dc`, `858258f`, `4e6a0af`): a slug alone could add junk seats without end, each write re-sealing the whole file under the one lock (1,500 seats = a 12 MB file, 327 ms holds) → `MAX_VOTERS`, `POLL_FILE_MAX`, write rate limits, reads that skip the lock; Ask accepted any made-up slug and a fresh one per call dodged the per-poll window (~$12/day per IP) → a stored poll or its own draft token, plus a global ceiling; degenerate small-order Ed25519 keys verified for any message, a removed/rekeyed key's body could be replayed inside the skew window, and a lone surrogate in signed text was a 500 → `sig.valid_pub`, `poll["gone"]` tombstones, `surrogatepass`; a server that also held an e2e poll's key could re-seal anyone's vote → signatures kept and checked by the PAGE (`ndeTrusted`); the passphrase sat in localStorage in plain text → only the non-extractable KEY is kept, in IndexedDB. The same day the fixes were made non-breaking: every poll carries a rules stamp `"v": 2` and older polls keep the old rules as special cases (21d, `tests/test_noodle_legacy.py`).
+**The 2026-10-14 security audit** (`eb126ad`, `924baef`, `594fea8`, `9b8a8dc`, `858258f`,
+`c8735c3`): a slug alone could add junk seats without end, each write re-sealing the whole file
+under the one lock (1,500 seats = a 12 MB file, 327 ms holds) → `MAX_VOTERS`, `POLL_FILE_MAX`,
+write rate limits, reads that skip the lock; Ask accepted any made-up slug and a fresh one per call
+dodged the per-poll window (~$12/day per IP) → a stored poll or its own draft token, plus a global
+ceiling; degenerate small-order Ed25519 keys verified for any message, a removed/rekeyed key's body
+could be replayed inside the skew window, and a lone surrogate in signed text was a 500 →
+`sig.valid_pub`, `poll["gone"]` tombstones, `surrogatepass`; a server that also held an e2e poll's
+key could re-seal anyone's vote → signatures kept and checked by the PAGE (`ndeTrusted`); the
+passphrase sat in localStorage in plain text → only the non-extractable KEY is kept, in IndexedDB.
+The same day the fixes were made non-breaking: every poll carries a rules stamp `"v": 2` and older
+polls keep the old rules as special cases (21d, `tests/test_noodle_legacy.py`).
 
 **The 2026-10-03 simplification.** The CRT stack came off noodle (feedback: the site's one plain
 page), the autoplaying demo video under `/noodle`'s button was dropped (only the box in the middle
