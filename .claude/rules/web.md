@@ -21,7 +21,7 @@ the served file's content hash (`asset_version.py`, exec-fn §13c).
 
 **Two front ends, one backend, one structure** (`pages.SKINS`): `/noodle` and
 `/noodle-tc` serve the same templates, JS and Tarid Change structure
-(`noodle-tc.css` + the wording table `noodle-tc-copy.js` + the pip legend
+(`noodle-tc.css`, `noodle-tc-cal.css` + the wording table `noodle-tc-copy.js` + the pip legend
 `noodle-tc-legend.js`) and every TOKENS-ONLY palette sheet (`pages.PALETTES`:
 `noodle-sand.css`, `noodle-dark.css` + five editor-scheme sheets, 2026-12-02);
 they differ ONLY by the palette they open on (both sand since 2026-12-02).

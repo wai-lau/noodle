@@ -336,7 +336,7 @@ def test_a_host_tap_outside_the_crop_grows_it_and_picks_the_day(browser, base_ur
         page.wait_for_function("document.querySelector('.nd-cropbox')", timeout=10000)
         today = page.evaluate("NoodleCalParts.iso(new Date())")
         # a WEEK past the crop's end: the host's grab strip reaches 36px over
-        # the first week outside it (noodle-tc.css) and would take the tap
+        # the first week outside it (noodle-tc-cal.css) and would take the tap
         day = page.evaluate(f"[...document.querySelectorAll('#nd-cal .nd-d.out')].map(c => c.dataset.day).filter(d => d > '{today}')[7]")
         assert day, "a future day outside the crop to tap"
         before = page.evaluate("ndhCrop()")

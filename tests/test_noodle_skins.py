@@ -1,7 +1,7 @@
 """The two FRONT ENDS (noodle/pages.py SKINS) cannot drift apart.
 
 /noodle and /noodle-tc wear the same templates, JS and Tarid Change structure
-(noodle-tc.css + the chevrons' noodle-palette.css) and load every palette
+(noodle-tc.css, noodle-tc-cal.css + the chevrons' noodle-palette.css) and load every palette
 (pages.PALETTES); each differs ONLY by which palette it opens on (the body's
 class, until the chevrons pick another). Pinned here:
 
@@ -25,7 +25,7 @@ import pytest
 from noodle import pages
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-STRUCTURE = [WEB / "noodle-tc.css", WEB / "noodle-palette.css"]
+STRUCTURE = [WEB / f"{n}.css" for n in ("noodle-tc", "noodle-tc-cal", "noodle-palette")]
 
 # the one non --tc-* token a palette may set: voter inks to suit its ground
 # (noodle-ink.js); a palette that leaves them out keeps noodle.css's
@@ -133,9 +133,12 @@ def test_both_front_ends_serve_the_same_start_page():
 def test_each_page_loads_the_structure_then_every_palette():
     for base, palette in pages.SKINS.items():
         for page in (_vote(base), pages.admin_page(base)):
-            tc = page.index('href="/noodle-tc.css')
+            tc, tc2 = (page.index(f'href="/{n}.css') for n in ("noodle-tc", "noodle-tc-cal"))
+            crop = page.index('href="/noodle-crop.css')
+            assert page.index('href="/noodle-cal.css') < crop < tc < tc2
             for name in PALETTES:
-                assert tc < page.index(f'href="/{name}.css'), f"{base}: {name} must come after the structure"
+                assert tc2 < page.index(f'href="/{name}.css'), \
+                    f"{base}: {name} must come after the structure"
             assert f'class="noodle noodle-tc {palette}' in page
             # the switch runs first in the body, before anything paints, and
             # each page has its pair of chevrons

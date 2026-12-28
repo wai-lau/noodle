@@ -2,7 +2,7 @@
 // fixed palette (owner, 2026-10-30: a hue hashed from the key could land two
 // voters on near-identical colours). The palette is CSS, --nd-ink-0..7, so
 // each front end sets lightness for its own ground (noodle.css on black,
-// noodle-tc.css on sand); the ink string is just `var(--nd-ink-N)`, which the
+// noodle-sand.css on sand); the ink string is just `var(--nd-ink-N)`, which the
 // shared code drops verbatim into a --seal-hsl style.
 //
 // Each key HASHES to a home colour, so a person keeps theirs across polls and

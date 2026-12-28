@@ -1,0 +1,411 @@
+/* noodle-tc-cal -- the second half of the Tarid Change structure (noodle-tc.css, which says what
+   the tokens and the [P..] marks are): the calendar, the card under it, the host's crop and the
+   landing page. Loaded right after it: the order is the cascade. */
+
+/* ── the calendar ──────────────────────────────────────────────────────────── */
+.noodle-tc .nd-cal-wrap { border-radius: var(--radius-2); overflow: hidden; }
+.noodle-tc .nd-hd,
+.noodle-tc .nd-wk {
+  background: hsl(var(--tc-rust));
+  color: hsl(var(--tc-cream));
+}
+
+/* the gap under the sticky day names: solid, not the shared sheet's
+   translucent ink, which let the ground through as a pale stripe */
+.noodle-tc .nd-hd { border-bottom-color: hsl(var(--tc-rust)); }
+
+/* the lines between weeks stop at the month column: its own gap is rust, so
+   the rust edge down the left runs unbroken (owner, 2026-10-26) */
+.noodle-tc .nd-wk { border-bottom-color: hsl(var(--tc-rust)); }
+.noodle-tc .nd-hd, .noodle-tc .nd-mlabel { font-family: var(--tc-serif); font-style: var(--tc-em); }
+.noodle-tc .nd-mlabel,
+.noodle-tc .nd-mlabel span {
+  color: hsl(var(--tc-cream));
+  text-transform: capitalize;
+}
+
+/* inside the grid, noodle's own type metrics: its cells are sized for them,
+   and the skin's 18px / 1.5 pushed each day's pips off the bottom of the cell */
+.noodle-tc .nd-grid {
+  /* the week column holds only the month's name (no fill tools, below) */
+  grid-template-columns: var(--tc-weekcol) repeat(7, minmax(0, 1fr));
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+.noodle-tc .nd-n {
+  font-family: var(--tc-sans);
+  line-height: var(--lh-snug);
+  text-shadow: var(--tc-num-shadow);
+}
+
+/* ONE weight for every day number. The shared sheet says a day's state with
+   its weight (bold = pickable or picked, regular = past / not offered), and
+   in Almarai bold reads as a bigger size (the owner asked on
+   2026-10-23 why some dates differ in size). Here state is said by other means: peach fill
+   (picked), the outline (offered), the strike (past). Specificity matches
+   the shared .nd-grid.host .nd-d:not(...) .nd-n rule; loaded later, it wins. */
+.noodle-tc .nd-cal-wrap .nd-grid .nd-d .nd-n { font-weight: var(--fw-bold); }
+
+/* a HOST's not-yet-offered day: faint so it does not read as offered, but
+   not 0.45 (the shared sheet's), which measured 2.2:1 on coffee's cells (UI
+   audit 2026-12-03); 0.7 holds every palette over 3:1 for this large text */
+.noodle-tc .nd-cal-wrap .nd-grid.host .nd-d:not(.mid, .nit, .out) .nd-n {
+  color: hsl(var(--tc-ink) / 0.7);
+}
+
+/* BIGGER day numbers (owner, 2026-10-23), set tight so the cell's pips still fit */
+.noodle-tc .nd-cal-wrap .nd-grid .nd-n { font-size: var(--fs-xl); line-height: var(--lh-none); }
+
+/* a STRUCK day (past, or outside the crop): a drawn line reaching well past
+   both sides of the number, not the font's own line-through, which barely
+   cleared the digits. The number shrinks to its own width so the line can be
+   measured from it. */
+.noodle-tc .nd-d.out .nd-n,
+.noodle-tc .nd-d.shut .nd-n {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.noodle-tc .nd-d.out .nd-n::after, .noodle-tc .nd-d.shut .nd-n::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -0.35em;
+  right: -0.35em;
+  height: 2px;
+  background: hsl(var(--tc-ink));
+}
+
+/* [P5] every day that can be TAPPED wears a 1px cream ring (owner,
+   2026-10-23): inset, inside the 5px gap borders, so it never shifts a cell.
+   Past and cropped-off (.out) and not-offered (.shut) days have none. */
+.noodle-tc .nd-d:not(.out, .shut) { box-shadow: inset 0 0 0 1px hsl(var(--tc-cream) / 0.7); }
+
+/* a split day's diagonal, and a guest's half-day outlines: the same cream as
+   the tappable-day ring (owner, 2026-10-23), not the shared sheet's ink */
+.noodle-tc .nd-grid:not(.single) .nd-d {
+  background-image: linear-gradient(330deg,
+    var(--bot) calc(50% - 1px),
+    hsl(var(--tc-cream)) calc(50% - 1px),
+    hsl(var(--tc-cream)) calc(50% + 1px),
+    var(--top) calc(50% + 1px));
+}
+.noodle-tc .nd-grid:not(.host) .nd-d { background-image: none; }
+
+/* the rings at 0.7, quieter than the cells they mark (owner, 2026-10-30) */
+.noodle-tc .nd-tri::before { background: hsl(var(--tc-cream) / 0.7); }
+
+/* TODAY: a tab across the top of its cell, and its number, in the palette's TODAY */
+.noodle-tc .nd-d.today::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--tc-press);
+  background: hsl(var(--tc-today));
+}
+.noodle-tc .nd-cal-wrap .nd-grid .nd-d.today .nd-n { color: hsl(var(--tc-today)); }
+
+/* the LAST column the same width as the rest: every other day gives 5px of
+   its box to the gap (a right border), the week's last day gave none and so
+   drew wider (measured: 46px boxes, 41px tiles, Saturday's 46) */
+.noodle-tc .nd-d.eow { border-right: 5px solid hsl(var(--green-hsl) / 0.12); }
+
+
+/* WHO IS FREE: noodle's pips, one per person, each voter's colour and shape
+   set by noodle-tc-legend.js (the hue circle shared out equally, one dark
+   earthy tone, then circle / square / triangle past 6 voters). That tone
+   sits in this palette, so no outline: the shared sheet rings each pip to
+   lift it off its dark ground, and here nothing needs lifting. Your own
+   pip (no ink yet) is the ink. [P3] the legend says whose pip is whose. */
+.noodle-tc .nd-dots i.on, .noodle-tc .nd-top-dots i.on, .noodle-tc .nd-tc-legend i {
+  outline: none;
+  border-radius: var(--tc-pip-r, var(--radius-pill));
+  clip-path: var(--tc-pip-clip, none);
+}
+.noodle-tc .nd-dots i.on:not([style]),
+.noodle-tc .nd-top-dots i.on:not([style]) {
+  background: hsl(var(--tc-ink));
+}
+
+/* the months' alternating shade, FAINT here (owner, 2026-10-31: the shared
+   two layers of green read as two different grounds on sand); the crop's
+   dimming outside it stays as strong as it was */
+.noodle-tc .nd-d.alt::after { background: hsl(var(--tc-ink) / 0.045); }
+
+/* a PICKED day wears the palette's PICKED fill: peach on sand (light, not
+   ink-filled, so the dark pips and ink number read on it as on any other
+   day); terminal green on dark, where peach was a near-black slab that sat
+   beside the offered wash with no visible difference (owner, 2026-11-30: it
+   was not obvious which days were selected) */
+.noodle-tc .nd-d.mid { --top: hsl(var(--tc-picked)); }
+.noodle-tc .nd-d.nit { --bot: hsl(var(--tc-picked)); }
+
+/* a guest's OFFERED day carries a soft peach wash (solid once picked), so
+   the pips read on it too, not on the bare ground */
+.noodle-tc .nd-tri::after { display: block; background: hsl(var(--tc-peach) / 0.45); }
+
+.noodle-tc .nd-d.mid .nd-tri.m::after, .noodle-tc .nd-d.nit .nd-tri.n::after,
+.noodle-tc .nd-d.mid .nd-tri.d::after { background: hsl(var(--tc-picked)); }
+
+/* [P3] ONE peach card under the calendar, Save under it (noodle-tc-legend.js, owner 2026-10-31):
+   the pip legend -- whose pip is whose, a swatch in the pip's own colour
+   beside each name -- then the most popular times. Empty, it is not drawn. */
+.noodle-tc .nd-tc-card {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: hsl(var(--tc-peach));
+  border-radius: var(--radius-2);
+}
+.noodle-tc .nd-tc-card:not(:has(> :not([hidden]))) { display: none; }
+
+/* errors sit with Save, under its status */
+.noodle-tc #nd-dirty + .nd-banner,
+.noodle-tc .nd-banner:has(+ .nd-tc-card) {
+  margin: var(--space-3) 0 0;
+}
+
+.noodle-tc .nd-tc-legend {
+  font-size: var(--tc-fs-small);
+  line-height: var(--tc-lh);
+}
+.noodle-tc .nd-tc-legend[hidden] { display: none; }
+
+.noodle-tc .nd-tc-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the names in the palette's plain text colour, not the ink: a dark palette's
+   ink is its accent, 3.7-3.9:1 on the card (UI audit 2026-12-03) */
+.noodle-tc .nd-tc-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+  color: hsl(var(--tc-label));
+}
+
+.noodle-tc .nd-tc-legend i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: hsl(var(--seal-hsl));
+}
+.noodle-tc .nd-tc-legend i.plain { background: hsl(var(--tc-ink)); filter: none; }
+
+/* NO FILL TOOLS on this page (owner, 2026-10-23): the paint-bucket / eraser
+   button per weekday and per week, and the corner switch between them.
+   Days are tapped one at a time (or a half on a split day). */
+.noodle-tc .nd-grid .nd-tg, .noodle-tc .nd-grid .nd-mode { display: none; }
+
+/* so the week column holds only the month's name: 28px, not the shared
+   56px (40px of those buttons + 16px of name), the days get the rest */
+.noodle-tc .nd-mlabel { left: 6px; }
+
+/* the crop frame -- and the dimming outside it -- start at the first DAY,
+   not across the month column (owner, 2026-10-23) */
+.noodle-tc .nd-grid .nd-crop-h, .noodle-tc .nd-shade { left: var(--tc-weekcol); }
+
+/* the host's SPLIT switch is not laid over the calendar's first row:
+   --nd-split-in-grid tells noodle-host.js ndhPlaceSplit to leave it out of
+   the grid, and the pick step becomes a column whose order places it
+   (under the calendar from 2026-10-23, under the step line since 2026-10-31) */
+.noodle-tc #nd-pick { display: flex; flex-direction: column; }
+.noodle-tc #nd-pick > * { order: 0; }
+.noodle-tc #nd-pick > #nd-cal ~ * { order: 2; }
+.noodle-tc #nd-pick > .nd-submit { align-self: center; }
+
+/* ... and then, right under the "Step 2 of 2" line, above everything else
+   on the step (owner, 2026-10-31): that line is the column's ::before, an
+   item of its own, so it goes first and the switch second */
+.noodle-tc #nd-pick::before { order: -2; }
+
+.noodle-tc #nd-split-slot {
+  --nd-split-in-grid: no;
+
+  order: -1;
+  position: static;
+  margin: 0 0 var(--space-3);
+}
+
+/* plain text on the ground, tight under the calendar: no box (owner, 2026-10-26) */
+.noodle-tc .nd-split {
+  padding: var(--space-1) 0;
+  font-size: var(--tc-fs-small);
+  background: none;
+}
+
+/* the most popular times (noodle-top.js), in the card under the legend: a
+   heading, and the dates at a readable size (worded in full by
+   noodle-tc-copy.js); a day's two halves sit tight, the days apart
+   (.nd-top tr:has(> th)) */
+.noodle-tc .nd-tc-card .nd-top-box { margin: var(--space-4) auto 0; }
+.noodle-tc .nd-tc-legend[hidden] + .nd-top-box { margin-top: 0; }
+
+.noodle-tc .nd-top-box::before {
+  content: 'Most popular times';
+  display: block;
+  margin: 0 0 var(--space-1);
+  font-family: var(--tc-serif);
+  font-style: var(--tc-em);
+  font-size: var(--fs-xl);
+  text-align: center;
+}
+
+/* only the host has the table (noodle-top.js), and picks from it */
+.noodle-tc .nd-top-box.nd-top-host::before { content: 'Select final time(s)'; }
+
+.noodle-tc .nd-top {
+  font-size: var(--tc-fs-small);
+  line-height: var(--lh-tight);
+}
+
+/* the host's event-time boxes: a ring in the ink, like a pip, that fills
+   with an ink dot when ticked (the browser's square box read as a form) */
+.noodle-tc .nd-top-tick input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: var(--space-0-5);
+  border: 2px solid hsl(var(--tc-ink));
+  border-radius: var(--radius-pill);
+  background: none;
+  background-clip: content-box;
+  cursor: pointer;
+}
+.noodle-tc .nd-top-tick input:checked {
+  background: hsl(var(--tc-ink));
+  background-clip: content-box;
+}
+
+/* the event time under the title, in the title's cream, under a heading in
+   the "Most popular times" serif: "The host has chosen" (a guest) or
+   "You have chosen" (the host) */
+.noodle-tc .nd-event {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  font-size: var(--tc-fs-body);
+  font-weight: var(--fw-bold);
+  color: hsl(var(--tc-ink));   /* on its card: the ink (owner, 2026-10-31) */
+  background: hsl(var(--tc-peach));
+  border-radius: var(--radius-2);
+}
+
+.noodle-tc .nd-event::before {
+  content: 'The host has chosen';
+  display: block;
+  font-family: var(--tc-serif);
+  font-style: var(--tc-em);
+  font-weight: var(--fw-normal);
+  font-size: var(--fs-xl);
+}
+.noodle-tc .nd-as-host .nd-event::before { content: 'You have chosen'; }
+.noodle-tc .nd-top tr:has(> th) > * { padding-top: var(--space-3); }
+.noodle-tc .nd-top-glyph + td { padding-left: var(--space-2); }
+.noodle-tc .nd-top-dots i { width: 8px; height: 8px; }
+
+/* ── the host's crop [P12]: a photo editor's frame (owner, 2026-10-23) ──────
+   The crop only moves up and down (first week, last week), so the frame is
+   L-shaped corners plus a centre tick on the top and bottom edges -- the
+   draggable ones -- and no side ticks, which would promise a sideways crop
+   there is none of. What it leaves out goes darker, by the palette's SHADE
+   filter (on sand the shared grayscale + 0.55 read near-black, too much
+   contrast; on black a plain darkening shows nothing). */
+.noodle-tc .nd-shade { backdrop-filter: var(--tc-shade); }
+
+.noodle-tc .nd-grid .nd-crop-h {
+  --tc-frame: linear-gradient(hsl(var(--tc-cream)), hsl(var(--tc-cream)));   /* white (owner) */
+  --tc-edge: 4px;
+
+  border: none;
+}
+
+.noodle-tc .nd-grid .nd-crop-h.top {
+  background:
+    var(--tc-frame) left top / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) center top / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) right top / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) left top / var(--tc-edge) 100% no-repeat,
+    var(--tc-frame) right top / var(--tc-edge) 100% no-repeat;
+}
+
+.noodle-tc .nd-grid .nd-crop-h.bot {
+  background:
+    var(--tc-frame) left bottom / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) center bottom / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) right bottom / 18% var(--tc-edge) no-repeat,
+    var(--tc-frame) left bottom / var(--tc-edge) 100% no-repeat,
+    var(--tc-frame) right bottom / var(--tc-edge) 100% no-repeat;
+}
+
+/* the frame IS the handle: the grip strokes stay as hit areas, unseen */
+.noodle-tc .nd-crop-h .grip { opacity: 0; }
+
+/* a BIGGER grab strip, almost all of it OUTSIDE the crop -- over the weeks
+   it leaves out, which take no picks -- so it never steals a tap on a day
+   inside (owner, 2026-10-23): 36px out, 8px in. The shared sheet's was a
+   12px strip centred on the line. */
+.noodle-tc .nd-crop-h::before { height: 44px; }
+.noodle-tc .nd-crop-h.top::before { top: -36px; }
+.noodle-tc .nd-crop-h.bot::before { bottom: -36px; }
+
+/* ── [P8] no decorative motion: the "saved" card appears and goes without
+   a fade (the waiting dots stay -- they say something is happening) ────── */
+.noodle-tc .nd-approved.show { animation: none; }
+
+/* ── the landing page: a headline, the button, the note -- set high ──────── */
+.noodle-tc #noodle-admin { justify-content: flex-start; padding-top: 22dvh; }
+
+.noodle-tc .nd-brand {
+  margin: 0 0 var(--space-8);
+  border: none;
+  padding: 0;
+  font-style: normal;   /* sand's slant too (owner rule, 2026-12-03: no italics) */
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  text-shadow: var(--tc-title-glow);
+}
+
+/* the dark palette's headline ends on a blinking block caret (owner,
+   2026-12-03: a blinking cursor at the end of the matrix-green headline;
+   noodle-palette.js NDP_BRAND). Steady for anyone who asks for less motion. */
+.noodle-tc .nd-brand .nd-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: currentcolor;
+  animation: nd-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes nd-caret-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .noodle-tc .nd-brand .nd-caret { animation: none; }
+}
+
+/* the owner chart's top value ("5"): the shared gray at 0.45 measured
+   1.6-3.1:1 across the palettes, the ink at 0.7 still 3.8-4.3:1 (UI audit
+   2026-12-03): full ink */
+.noodle-tc .nd-bar-cap { color: hsl(var(--tc-ink)); }
+
+/* [P5] the text-only "Report a problem" link was a 22px target (UI audit
+   2026-12-03): padded to 46px, the padding taken back out of the layout */
+.noodle-tc .nd-another.nd-feedback a {
+  padding-block: var(--space-4);
+  margin-block: calc(-1 * var(--space-4));
+}
+
+/* [P5] the inline "end-to-end encrypted" links were 17-21px targets (UI audit
+   2026-12-03): vertical padding on an inline box widens the hit area and
+   moves nothing */
+.noodle-tc .nd-create-note a, .noodle-tc .nd-ask-note a { padding-block: var(--space-4); }

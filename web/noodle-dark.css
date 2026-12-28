@@ -51,7 +51,7 @@ html:has(body.noodle-dark) {
   --tc-alarm: var(--tc-ember);
   --tc-alarm-ground: var(--bg-hsl);
   --tc-num-shadow: 0 0 3px hsl(var(--bg-hsl) / 1), 0 0 6px hsl(var(--bg-hsl) / 1);   /* lifted off a filled day */
-  --tc-shade: grayscale(1) brightness(0.55);   /* noodle-cal.css's: plain darkening shows nothing on black */
+  --tc-shade: grayscale(1) brightness(0.55);   /* noodle-crop.css's: no darkening on black */
 
   /* noodle's monospace for every face (--tc-mono: chrome.css's, noodle-tc.css) */
   --tc-serif: 'Noodle Glyphs', var(--tc-mono);

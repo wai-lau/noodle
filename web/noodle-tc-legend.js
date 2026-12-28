@@ -11,10 +11,10 @@
 // with textContent: a name is a voter's own text.
 //
 // PIP COLOURS: the shared palette (noodle-ink.js; this skin's dark
-// --nd-ink-* in noodle-tc.css). Past its length colours repeat, so each
+// --nd-ink-* in noodle-sand.css). Past its length colours repeat, so each
 // ROUND of 8 voters takes a SHAPE: circle, square, triangle. The shape rides IN the ink
 // string as two more custom properties: the shared code drops the ink into a
-// style attribute verbatim, and noodle-tc.css reads them (--tc-pip-r,
+// style attribute verbatim, and noodle-tc-cal.css reads them (--tc-pip-r,
 // --tc-pip-clip). A poll that loaded before this (deferred) script ran is
 // re-inked here.
 var NDTC_SHAPES = ['', ';--tc-pip-r:0', ';--tc-pip-r:0;--tc-pip-clip:polygon(50% 0,100% 100%,0 100%)'];
@@ -63,7 +63,7 @@ var NDTC_SHAPES = ['', ';--tc-pip-r:0', ';--tc-pip-r:0;--tc-pip-clip:polygon(50%
     var ink = seal ? seal.style.getPropertyValue('--seal-hsl').trim() : '';
     var shape = seal ? ['--tc-pip-r', '--tc-pip-clip'] : [];
     var li = document.createElement('li'), dot = document.createElement('i'), who = document.createElement('span');
-    // the same colour and shape the pips show (noodle-tc.css .nd-tc-legend i);
+    // the same colour and shape the pips show (noodle-tc-cal.css .nd-tc-legend i);
     // no ink yet (your own seat, unsaved) is the plain ink
     if (ink) dot.style.setProperty('--seal-hsl', ink);
     else dot.className = 'plain';

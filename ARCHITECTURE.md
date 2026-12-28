@@ -49,7 +49,8 @@ passphrase (`noodle-kdf-worker.js`) and never sends the passphrase or private ke
 cascade**: `chrome.css` (exec-fn) → `noodle.css` → `noodle-identity.css` →
 `noodle-actions.css` → `noodle-roster.css` → `noodle-split.css` →
 `noodle-admin.css` → `noodle-created.css` → `noodle-foot.css` → `noodle-cal.css`
-→ **`noodle-tc.css`** (the structure) → `noodle-palette.css` (the chevrons) →
+→ `noodle-crop.css` → **`noodle-tc.css`** + **`noodle-tc-cal.css`** (the
+structure) → `noodle-palette.css` (the chevrons) →
 `noodle-home.css` (the corner home link) → every PALETTE sheet
 (`noodle-sand.css`, `noodle-dark.css`, then the five editor schemes; `pages.PALETTES` order).
 
@@ -160,13 +161,14 @@ one fixed size; the faces set it 156-192px).
   `ndeLink`, `noodle-share.js`), so a poll made on /noodle-tc shares
   /noodle-tc links and its guests open on sand too. Any poll opens on either.
   Same tier each; both slug masks and the guest lists name both (below).
-- **One structure**: `noodle-tc.css` lays out both: the steps, sizes, type
-  scale, buttons, the pip legend card, the crop frame. Every colour and face
+- **One structure**: `noodle-tc.css` and, from the calendar on,
+  `noodle-tc-cal.css` lay out both: the steps, sizes, type scale, buttons,
+  the pip legend card, the crop frame. Every colour and face
   in it is a `--tc-*` TOKEN; it re-points noodle's own palette tokens at them
   on `body.noodle-tc` (`--green/--gray/--cyan/--orange/--orange-glow/--bg-hsl`,
   `--font-mono`), so every shared sheet turns over at once.
 - **Palettes are TOKENS ONLY**: a palette sheet declares exactly the `--tc-*`
-  set the structure (`noodle-tc.css` + `noodle-palette.css`) reads -- ink,
+  set the structure (`noodle-tc.css`, `noodle-tc-cal.css`, `noodle-palette.css`) reads -- ink,
   cream, peach, rust; the ground's sand, amber, clay, foot; noodle's gray,
   weekend, marigold, ember; the roles today, reason, alarm + alarm-ground,
   num-shadow, shade; the faces serif and sans -- under its own class
@@ -383,7 +385,7 @@ exec-fn) and colours that voter's calendar dots.
 **Inks on the page** (`noodle-ink.js`, 2026-10-30) REPLACE the seal's hashed
 HSL: a free hue let two voters land on near-identical colours. A fixed
 8-colour palette (`--nd-ink-0..7`: light in `noodle.css` for black, dark in
-`noodle-tc.css` for sand). Each key hashes (FNV-1a) to a HOME slot, so a person
+`noodle-sand.css` for sand). Each key hashes (FNV-1a) to a HOME slot, so a person
 keeps their colour across polls; voters claim in vote order and a clash steps
 to the next free slot; voter 9+ starts a new round (tc: a new pip shape). The
 ink string is `var(--nd-ink-N)`, so every `--seal-hsl` consumer works as-is.
@@ -534,7 +536,8 @@ Client-side, `NoodleCal().destroy()` disconnects the calendar's observers before
 ### 21e. The calendar
 
 `noodle-cal.js` (pure geometry, `window.NoodleCalParts`) + `noodle-cal-view.js`
-(`NoodleCal()`, the stateful controller), styled by `noodle-cal.css`. ONE
+(`NoodleCal()`, the stateful controller), styled by `noodle-cal.css`
+(the crop: `noodle-crop.css`). ONE
 continuous vertical scroller of Sunday-first weeks, /rd's visual language.
 `.nd-cal-wrap` sits at `--z-top`: on a poll page `.page-scroll` goes static (the
 document scrolls, scrollbar hidden), the card's z-index goes auto, and the banner
@@ -582,7 +585,7 @@ toggle/mode/copy glyph exists ONLY in `web/fonts/noodle-seal.woff2` under
 `'Noodle Glyphs'`, named FIRST in the stack (21j).
 
 The **split** checkbox (host-only) sits under the step line, outside the grid (`--nd-split-in-grid`
-in `noodle-tc.css`, since 2026-10-31; before that on the calendar's first row).
+in `noodle-tc-cal.css`, since 2026-10-31; before that on the calendar's first row).
 
 **The crop** (`noodle-crop.js`, `NDX`): host-only, no button — two draggable grip
 lines (`.nd-crop-h`) on the endless calendar's edges. The top can't go above THIS
