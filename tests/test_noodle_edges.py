@@ -219,3 +219,40 @@ def test_a_refused_write_says_how_long_and_old_addresses_are_forgotten(monkeypat
     limits.take_write("b", "203.0.113.2", now=later)
     assert set(limits._hits) == {"ip:203.0.113.2", "poll:b"}
     limits._hits.clear()
+
+
+def test_a_new_link_is_never_one_in_use(monkeypatch):
+    taken, free = "T" * config.SLUG_LEN, "F" * config.SLUG_LEN
+    store.try_create(taken, "t", "2026-12-28T00:00:00")
+    offered = iter([taken, "too short", free])
+    monkeypatch.setattr(drafts.secrets, "token_urlsafe", lambda n: next(offered))
+    monkeypatch.setattr(drafts, "token", lambda slug, claim: "tok")
+    claim = base64.urlsafe_b64encode(key().public_key().public_bytes_raw()).decode().rstrip("=")
+    assert drafts.new(claim) == {"slug": free, "token": "tok"}
+
+
+def test_a_range_lists_its_days_in_order():
+    assert [d.isoformat() for d in slots.window_dates("2026-10-30", "2026-11-01")] == [
+        "2026-10-30", "2026-10-31", "2026-11-01"]
+
+
+def test_sealed_data_with_a_stray_character_is_refused():
+    k = key()
+    slug = sealed_poll(k)
+    for ct in ("!" + b64(os.urandom(40)), b64(os.urandom(40)) + "\n", "é" * 60):
+        body = signed(slug, k, NOW + 1, "e2e-vote", ct=ct)
+        assert fails(e2e.vote, slug, body, now=NOW + 1) == 400
+
+
+def test_a_name_that_cannot_be_one_is_refused_with_a_reason():
+    k = key()
+    slug = plain_poll()
+    ballot(slug, k, "h", ["2026-10-05:d"], NOW)
+    for target, status in ((None, 400), (5, 400), ("", 400), ("  ", 400), ("nobody", 404)):
+        body = signed(slug, k, NOW + 1, "remove", name="h", target=target)
+        assert fails(host.remove, slug, body, now=NOW + 1) == status, target
+    blank = signed(slug, k, NOW + 1, "remove", name=" ", target="g")
+    assert fails(host.remove, slug, blank, now=NOW + 1) == 400
+    late = signed(slug, k, NOW + 1, "remove", name="h", target="g")
+    assert fails(host.remove, slug, late, now=NOW + 200_000) == 400
+    assert list(store.load(slug)["voters"]) == ["h"]

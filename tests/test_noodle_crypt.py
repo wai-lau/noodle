@@ -80,3 +80,38 @@ def test_delete_by_id_and_by_slug():
     assert store.delete(SLUG) is True and not store.exists(SLUG)
     with pytest.raises(KeyError):
         store.delete_id("../" + "0" * 61)
+
+
+def test_a_poll_sealed_in_the_past_still_opens():
+    """The file name and the key both come from the link: any change to how they are made leaves
+    every stored poll unreadable for good. This one was sealed on 2026-12-28 (a made-up link)."""
+    slug = "Golden-poll_not-a-real"
+    name = "0d6a9346ac90e3182379d12a755afc0e57e7241b6f18325c3d8c307f18a8797b"
+    sealed = {"v": 1, "nonce": "htRcVtYC4D3PwAQa",
+              "ct": "MFQ6lxH8ab8KY/ZtLjrDVsl61QnzCWzQacwby3UaLovXWTK9mXjqyhkq1HK0vwPkr/rBqTDrd3dV"
+                    "tK4Ke8eV78xnS8x8DjM8SmZ3f8dOLZ0="}
+    (store.polls_dir() / f"{name}.json").write_text(json.dumps(sealed))
+    assert store.load(slug) == {"slug": slug, "title": "tea", "voters": {}}
+    with pytest.raises(ValueError):
+        store._open(slug, {**sealed, "v": 2})
+
+
+def test_a_write_that_fails_leaves_the_old_poll_and_no_scrap(monkeypatch):
+    slug = store.create("tea", "2026-12-28T00:00:00")["slug"]
+    before = store._path(slug).read_bytes()
+
+    def full(*_):
+        raise OSError("disk full")
+    monkeypatch.setattr(store.os, "replace", full)
+    with pytest.raises(OSError), store.edit(slug) as poll:
+        poll["title"] = "lost"
+    assert store._path(slug).read_bytes() == before
+    assert [p.name for p in store.polls_dir().iterdir()] == [store._path(slug).name]
+
+
+def test_every_old_plain_poll_is_sealed_and_counted():
+    slugs = [c * 22 for c in "abc"]
+    for slug in slugs:
+        (store.polls_dir() / f"{slug}.json").write_text(json.dumps({"slug": slug, "voters": {}}))
+    assert store.migrate_all() == 3 and store.migrate_all() == 0
+    assert all(store.load(slug)["slug"] == slug for slug in slugs)
